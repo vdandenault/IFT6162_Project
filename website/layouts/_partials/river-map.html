@@ -11,6 +11,21 @@
     <path class="basin-map-rivers" d="{{ $map.main_rivers }}"/>
     <path class="basin-map-water" fill-rule="evenodd" d="{{ $map.lake_ontario }}"/>
 
+    <!-- Flow chevrons follow the existing river geometry, pointing downstream. -->
+    <g class="basin-map-flow">
+      <!-- Ottawa River: west to east, toward Carillon. -->
+      <path d="M-6 -5L0 0L-6 5" transform="translate(173 36.9) rotate(18)"/>
+      <path d="M-6 -5L0 0L-6 5" transform="translate(303 119.5) rotate(18)"/>
+      <path d="M-6 -5L0 0L-6 5" transform="translate(420 112) rotate(-20)"/>
+      <!-- St. Lawrence River: northeast from Lake Ontario. -->
+      <path d="M-6 -5L0 0L-6 5" transform="translate(378 218.8) rotate(-43)"/>
+      <path d="M-6 -5L0 0L-6 5" transform="translate(423 184.8) rotate(-28)"/>
+    </g>
+    <g class="basin-map-flow-key" transform="translate(18 424)">
+      <path class="basin-map-flow" d="M0 0H19M13 -5L19 0L13 5"/>
+      <text x="26" y="4">Flow direction</text>
+    </g>
+
     <text class="basin-map-lake-name" x="185" y="348" text-anchor="middle">Lake Ontario</text>
     <g class="basin-map-river-names">
       <text x="252" y="63" transform="rotate(19 252 63)" text-anchor="middle">Ottawa River</text>

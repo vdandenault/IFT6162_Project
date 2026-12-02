@@ -111,3 +111,21 @@
     font-size: 25px;
   }
 }
+
+/* A small contrasting halo separates each downstream chevron from the river. */
+.basin-map-flow {
+  fill: none;
+  paint-order: stroke;
+  stroke: var(--map-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 1px var(--map-ground)) drop-shadow(0 0 1px var(--map-ground));
+  pointer-events: none;
+}
+
+.basin-map-flow-key text {
+  fill: currentcolor;
+  font-size: 12px;
+  opacity: 0.85;
+}
