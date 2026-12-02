@@ -467,3 +467,22 @@ h1 {
   max-width: 75ch;
   font-size: .95rem;
 }
+
+.display-equation.has-number {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.display-equation__math {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.display-equation__number {
+  color: var(--water);
+  font-weight: 600;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}

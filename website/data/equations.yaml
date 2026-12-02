@@ -2,6 +2,7 @@
 lake_balance:
   code:
     - [View code, src/reservoir_control/systems/loslr/simulator.py#L66-L71]
+  number: 1
   title: System dynamics
   latex: 'h_{t+1}^{\mathrm{LO}} = h_t^{\mathrm{LO}} + \frac{\Delta t\,(N_t - Q_t^{\mathrm{LO}})}{A_{\text{lake}}}'
   symbols:
