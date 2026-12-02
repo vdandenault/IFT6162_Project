@@ -29,13 +29,13 @@
     - [ottawa-river-terminal-cost, Terminal cost]
     - [ottawa-river-constraints, Constraints]
 - id: lake-ontario-mpcs
-  label: Implemented MPCs
+  label: Release policies
   topics:
     - [ottawa-decision, What each operator minimizes]
     - [ottawa-river-optimization, Shared Ottawa objective]
   chapters:
     - id: plan-2014-baseline
-      label: Plan 2014 baseline MPC
+      label: Plan 2014 baseline
       topics:
         - [plan-2014-baseline-selection, Release selection]
         - [lake-ontario-replay, Lake Ontario replay]
@@ -50,23 +50,29 @@
       topics:
         - [stackelberg-formulation, Best response and objective]
         - [stackelberg-ottawa-replay, Downstream replay]
+    - id: ppo
+      label: PPO
+      topics:
+        - [ppo-training-objective, Training objective]
+        - [ppo-release, Choosing a release]
+        - [ppo-river-replay, Downstream replay]
     - id: value-augmented-mpc
-      label: VA-MPC and BVA-MPC
+      label: MPC with value approximation
       topics:
         - [value-augmented-future, Future directions and improvements]
-- id: ppo
-  label: PPO release policy
-  topics:
-    - [ppo-training-objective, Training objective]
-    - [ppo-release, Choosing a release]
-    - [ppo-river-replay, Downstream replay]
+        - [va-mpc-formulation, Release optimization]
+        - [va-terminal-value, Learning the terminal cost]
+    - id: bva-mpc-formulation
+      label: Stackelberg MPC with value approximation
+      topics:
+        - [va-mpc-algorithm, Algorithm for both methods]
 - id: flood-limits
   label: Physical limits and flood targets
   topics:
     - [hard-flood-replay, Replay both shorelines]
     - [forecast-stage-limits, Flood exposure]
     - [spring-policy-figures, Spring figures and completion]
-    - [hard-constraint-test, Hard shoreline limits experiment]
+    - [hard-constraint-test, Hard shoreline limits]
 - id: replay
   label: Model outcomes
   topics:

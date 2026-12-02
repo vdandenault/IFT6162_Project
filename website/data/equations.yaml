@@ -10,8 +10,8 @@ lake_balance:
     - ['h_t^{\mathrm{LO}},\ h_{t+1}^{\mathrm{LO}}', 'Lake Ontario levels at the start and end of the quarter-month (m, IGLD 1985). The replay rounds the level change to six decimal places before adding it to the starting level.']
     - ['N_t', 'Net total supply to Lake Ontario (m³/s). The planner carries the last observed supply forward. The physical update uses realized supply.']
     - ['Q_t^{\mathrm{LO}}', 'Total Lake Ontario dam release during the step (m³/s).']
-    - ['\Delta t', 'One quarter-month, or 657,000 s on the replay’s 365-day clock. Multiplying net inflow by this duration gives the change in stored water (m³). [Replay clock](https://github.com/vdandenault/IFT6162_Project/blob/bb0480443573b56485de2f7e77a17039f007a138/configs/coupled.json#L58-L60).']
-    - ['A_{\text{lake}}', 'Effective Lake Ontario surface area, 19,512,900,000 m² (19,512.9 km²). The simulator fixes the ratio of area to step duration at 29,700 m²/s in our flow units, or 2,970 for flows in tens of m³/s. Multiplying that ratio in SI units by 657,000 s gives the area used here. [Simulator conversion](https://github.com/vdandenault/IFT6162_Project/blob/bb0480443573b56485de2f7e77a17039f007a138/src/reservoir_control/systems/loslr/physics.py#L7-L10).']
+    - ['\Delta t', 'One quarter-month, or 657,000 s on the replay’s 365-day clock. Multiplying net inflow by this duration gives the change in stored water (m³). [Replay clock](https://github.com/vdandenault/IFT6162_Project/blob/main/configs/coupled.json#L58-L60).']
+    - ['A_{\text{lake}}', 'Effective Lake Ontario surface area, 19,512,900,000 m² (19,512.9 km²). The simulator fixes the ratio of area to step duration at 29,700 m²/s in our flow units, or 2,970 for flows in tens of m³/s. Multiplying that ratio in SI units by 657,000 s gives the area used here. [Simulator conversion](https://github.com/vdandenault/IFT6162_Project/blob/main/src/reservoir_control/systems/loslr/physics.py#L7-L10).']
 
 lake_rating:
   code:
@@ -80,7 +80,7 @@ downstream_flow:
     - ['Q_t^{\mathrm{LO}}', 'Lake Ontario dam release entering the St. Lawrence River in the current step (m³/s).']
     - ['Q_{t-1}^{\mathrm{OR}}', 'Full outlet release from the modeled Ottawa reservoir one quarter-month earlier (m³/s). The first arrival comes from water already in transit.']
     - ['0.45', 'Environment Canada estimates that about 45% of Ottawa River flow reaches Lake St. Louis through the Sainte-Anne and Vaudreuil channels. We apply this share to the modeled outlet.']
-    - ['I_t^{\text{archive}}', 'The simulator’s recorded total inflow to Lake St. Louis from all sources besides Lake Ontario, including Ottawa (m³/s). Each policy uses the same record for a given quarter-month.']
+    - ['I_t^{\text{archive}}', 'The mean flow into Lake St. Louis during this quarter-month (m³/s), as recorded in the simulator archive. It includes Ottawa and all other inflows except Lake Ontario. Every policy uses the same value.']
     - ['b_t', 'Estimated inflow from the smaller tributaries (m³/s). The Châteauguay and Saint-Louis rivers supplied about 4.1% and 4.3% of the listed tributary flow in two historical water budgets, about 0.4% of all lake inflow. We use 4.5% of the simulator’s non-Ontario series as a rough estimate for each quarter-month.']
 
 pointe_claire_stage:
@@ -112,7 +112,7 @@ lake_cost:
   symbols:
     - ['c_k^{\mathrm{LO}}', 'Penalty for one predicted quarter-month, in objective points. Lake Ontario adds this stage cost for every release in the plan, starting at k = 0.']
     - ['[z]_+', 'Positive part, max(0, z). Only the amount beyond a threshold incurs a penalty.']
-    - ['h_k^{\mathrm{LO}},\ h_{k+1}^{\mathrm{LO}}', 'Starting and ending Lake Ontario levels (m). An end level above 75.50 m incurs the high-water penalty. Below 74.00 m, the squared shortfall has weight 0.25.']
+    - ['h_k^{\mathrm{LO}},\ h_{k+1}^{\mathrm{LO}}', 'Starting and ending Lake Ontario levels (m). We use 75.50 m, the [Board’s general flood stage](https://www.ijc.org/en/loslrb/lake-ontario-water-levels-declining-board-adjusts-outflow-strategy) for Lake Ontario, as our year-round threshold. An end level above it incurs the high-water penalty. Below 74.00 m, the squared shortfall has weight 0.25.']
     - ['h_k^{\mathrm{PC}}', 'Pointe-Claire level on Lake St. Louis (m). Planning uses the forecast level. A simulated policy is scored on the level after execution. For real operations, we use the gauge reading.']
     - ['F(h_k^{\mathrm{LO}})', 'Pointe-Claire target for the starting Lake Ontario level (m), given by the [five Plan 2014 target ranges](#pointe-claire-target).']
     - ['Q_k^{\mathrm{LO}}-Q_{k-1}^{\mathrm{LO}}', 'Change from the previous dam release (m³/s). Divide by 1,000 m³/s and square the result, then apply the weight 0.01. The clearest way to read 0.01 is as a trade-off. For one quarter-month, the objective gives the same 0.01 points to a 1,000 m³/s release change, a 10 cm high-water overshoot, or a 20 cm low-water shortfall.']
@@ -179,7 +179,7 @@ ottawa_bounds:
     - [Carillon discharge record, https://www.ottawariver.ca/information/historical-data-summaries-water-levels-and-flows/ottawa-river-at-carillon/]
     - [Carillon powerhouse and spillway, https://www.hydroquebec.com/facility-tours/tours-general-public/carillon-laurentides.html]
     - [Replay parameters, physical-replay.json]
-    - [Original lower bounds, https://github.com/vdandenault/IFT6162_Project/blob/c20e7a36a9b2f3f249e75a4e2cb68fe9ee449d15/configs/studies/ottawa/hard_follower_v1.json#L13-L16]
+    - [Original lower bounds, configs/coupled.json#L66-L69]
   title: Constraints
   latex: |-
     \begin{aligned}

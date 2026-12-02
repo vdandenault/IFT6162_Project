@@ -246,6 +246,34 @@ h1 {
   max-width: 35rem;
 }
 
+/* Exploratory value-augmented controllers. */
+.value-augmented-method {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.value-augmented-method > .content {
+  max-width: none;
+}
+
+.value-augmented-note {
+  margin-top: 1.1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-left: 3px solid color-mix(in srgb, var(--hard-limit) 55%, var(--paper));
+  background: color-mix(in srgb, var(--hard-limit) 5%, var(--paper));
+  color: var(--muted);
+}
+
+.value-augmented-note h4 {
+  margin: 0 0 .55rem;
+  color: var(--ink);
+  font: 650 1rem/1.4 var(--sans);
+}
+
+.value-augmented-note p {
+  max-width: 75ch;
+  font-size: .95rem;
+}
+
 .spotlight hgroup > p, .replay-heading hgroup > p {
   margin-top: .45rem;
   color: var(--water);
@@ -439,34 +467,6 @@ h1 {
     opacity: 1;
   }
 }
-/* Exploratory value-augmented controllers. */
-
-.value-augmented-method {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.value-augmented-method > .content {
-  max-width: none;
-}
-
-.value-augmented-note {
-  margin-top: 1.1rem;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  border-left: 3px solid color-mix(in srgb, var(--hard-limit) 55%, var(--paper));
-  background: color-mix(in srgb, var(--hard-limit) 5%, var(--paper));
-  color: var(--muted);
-}
-
-.value-augmented-note h4 {
-  margin: 0 0 .55rem;
-  color: var(--ink);
-  font: 650 1rem/1.4 var(--sans);
-}
-
-.value-augmented-note p {
-  max-width: 75ch;
-  font-size: .95rem;
-}
 
 .display-equation.has-number {
   display: grid;
@@ -475,12 +475,12 @@ h1 {
   gap: 1.5rem;
 }
 
-.display-equation__math {
+.display-equation-math {
   min-width: 0;
   overflow-x: auto;
 }
 
-.display-equation__number {
+.display-equation-number {
   color: var(--water);
   font-weight: 600;
   font-size: 1.1rem;

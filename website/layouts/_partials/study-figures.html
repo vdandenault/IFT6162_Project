@@ -12,7 +12,7 @@
       {{ partial "study-figure.html" (dict "file" (printf "macro_%s" .key) "label" .title
         "alt" (printf "Quarter-month comparison of %s and releases at both dams for the physical-only baseline and both MPCs, alongside the real Lake Ontario release." .outcome)
         "caption" "Each year contains 48 quarter-months.") }}
-      <a href="{{ printf "physical-figures/%s.png" (.annual | default .key) | relURL }}" target="_blank" rel="noopener">{{ if .annual }}Annual costs and cost components, including real operations and the earlier Plan 2014 baseline{{ else }}Annual totals by policy{{ end }}</a>
+      {{ if .annual }}<a href="#annual-cost-figure">Annual costs and flood-year breakdown</a>{{ else }}<a href="{{ printf "physical-figures/%s.png" .key | relURL }}" target="_blank" rel="noopener">Annual totals by policy</a>{{ end }}
     </details>
   {{ end }}
 </section>

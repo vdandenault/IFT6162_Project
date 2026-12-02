@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { springCost, traceIndex } from "../assets/js/stage-weights.js";
+import { pointeClaireMargin, springCost, traceIndex } from "../assets/js/stage-weights.js";
 
 test("the four dropdowns address all 625 combinations in Python product order", () => {
   const axes = Array.from({ length: 4 }, () => Array(5));
@@ -36,4 +36,16 @@ test("both published spring banks keep all choices aligned with April through Ju
       }
     }
   }
+});
+
+test("June 2019 uses the Pointe-Claire target for each policy", async () => {
+  const url = new URL("../static/experiments/stage-weights-2019.json", import.meta.url);
+  const bank = JSON.parse(await readFile(url, "utf8"));
+  const june = bank.quarter_months.indexOf(22);
+  const study = traceIndex([2, 2, 2, 2], bank.weights);
+  const mpc = bank.traces[bank.policies.stackelberg_mpc[study]];
+  assert.equal(mpc.downstream_target_m[june], 22.33);
+  assert.equal(bank.baseline.downstream_target_m[june], 22.10);
+  assert.equal(pointeClaireMargin(bank.baseline)[june], 0.20);
+  assert.equal(pointeClaireMargin(mpc)[june], Number((mpc.pointe_claire_m[june] - 22.33).toFixed(2)));
 });

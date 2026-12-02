@@ -1,12 +1,12 @@
 <section class="planning-section" id="{{ .id }}" tabindex="-1" aria-labelledby="title-{{ .id }}">
-  <h2 id="title-{{ .id }}">{{ .title }}</h2>
-  <div class="planning-overview">
+  <div class="content planning-overview">
+    <h3 class="mpc-method-title" id="title-{{ .id }}">{{ .title }}</h3>
     <p>The fourth Lake Ontario policy in our <a href="#policy-scorecard">performance comparison</a> learns how much to raise or lower the release that Plan 2014 requests. It uses the same river models and <a href="#ottawa-river-optimization">Ottawa operator</a> as the other three policies.</p>
 
     {{ partial "math-topic.html" (dict "section" . "key" "ppo_objective") }}
     <p>After each simulated release, the reward is the negative of the <a href="#lake-ontario-cost-function">Lake Ontario stage cost</a>. High water on Lake Ontario or at Pointe-Claire, low water on Lake Ontario, and a change from the dam’s previous executed release all cost points. Completing the year adds the <a href="#lake-ontario-terminal-cost">final lake-level cost</a>. If a run fails, the simulator deducts 5 points once, on the step where it stops.</p>
 
-    <h3 id="ppo-release" tabindex="-1">How does PPO choose a release?</h3>
+    <h4 id="ppo-release" tabindex="-1">How does PPO choose a release?</h4>
     <p>During training, the network tries higher and lower releases. Releasing more water now might cost points this quarter-month but prevent a larger flood penalty later. When an adjustment earns more total discounted reward than expected for those conditions, PPO makes it more likely in similar conditions.</p>
     <p>During a replay, the trained network reads current conditions and inflow forecasts and chooses one adjustment of up to 2,000 m³/s in either direction. The simulator picks the feasible schedule whose first release comes closest to the adjusted Plan 2014 request. Five networks were trained from scratch with the physical limits. The plots average their five replays at each decision date.</p>
   </div>

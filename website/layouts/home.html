@@ -25,7 +25,6 @@
       {{ partial "overview.html" . }}
       {{ range hugo.Data.story.spotlights }}
         {{ if eq .id "flood-limits" }}{{ partial "flood-limits.html" . }}
-        {{ else if eq .id "ppo" }}{{ partial "ppo.html" . }}
         {{ else if .methods }}{{ partial "planning-section.html" . }}
         {{ else }}{{ partial "spotlight.html" . }}{{ end }}
       {{ end }}

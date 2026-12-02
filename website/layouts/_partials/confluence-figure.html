@@ -1,9 +1,12 @@
-<figure class="confluence-diagram" aria-label="Two river flows join at Lake St. Louis">
+<figure class="confluence-diagram" aria-label="Three inflows to Lake St. Louis: Lake Ontario, the Ottawa River and other tributaries">
   <div class="confluence-sources">
     <p><strong>Lake Ontario</strong>Dam release this quarter-month {{ transform.ToMath `Q_t^{\mathrm{LO}}` }}</p>
     <p><strong>Ottawa River</strong>45% of last quarter-month’s outlet release {{ transform.ToMath `0.45\,Q_{t-1}^{\mathrm{OR}}` }}</p>
   </div>
   <div class="confluence-arrows" aria-hidden="true"><span></span><span></span></div>
   <p class="confluence-lake"><strong>Lake St. Louis</strong>Combined inflow {{ transform.ToMath `Q_t^{\mathrm{PC}}` }}</p>
-  <figcaption>Background inflow {{ transform.ToMath "b_t" }} adds 4.5% of the simulator’s recorded non-Ontario inflow for this quarter-month.</figcaption>
+  <div class="confluence-tributaries">
+    <span class="tributary-arrow" aria-hidden="true">↑</span>
+    <p><strong>Other tributaries</strong>Background inflow {{ transform.ToMath "b_t" }} is estimated at 4.5% of this quarter-month’s archived non-Ontario inflow.</p>
+  </div>
 </figure>

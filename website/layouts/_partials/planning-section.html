@@ -2,11 +2,15 @@
   <h2 id="title-{{ .id }}">{{ .title }}</h2>
   <section class="planning-overview" id="ottawa-decision" aria-labelledby="title-ottawa-decision">
     <h3 id="title-ottawa-decision">What does each operator minimize?</h3>
-    <p>In all three model predictive controllers (MPCs), Ottawa uses the same reservoir model, costs and operating limits. Given Lake Ontario’s proposed schedule, Ottawa chooses releases to keep storage and outflow near their targets and limit changes at its outlet. In this benchmark, Ottawa’s storage and outlet limits give it the same feasible releases under each Lake Ontario plan.</p>
-    <p>Only Lake Ontario’s decision rule changes. Our <a href="#plan-2014-baseline">Plan 2014 baseline</a> chooses the feasible schedule whose first release comes closest to the official rule’s request. The other two controllers minimize the same penalties for water levels and changes in dam release. <a href="#ordinary-mpc">Forecast-based MPC</a> uses one Ottawa forecast for all candidate schedules. <a href="#anticipating-mpc">Stackelberg MPC</a> uses Ottawa’s predicted response to each one.</p>
+    <p>The four policies in the <a href="#policy-scorecard">main benchmark</a> share the same Ottawa reservoir model, costs and operating limits. Given Lake Ontario’s proposed schedule, Ottawa chooses releases to keep storage and outflow near their targets and limit changes at its outlet.</p>
+    <p>Lake Ontario’s decision rule changes with the policy. The <a href="#plan-2014-baseline">Plan 2014 baseline</a> chooses the feasible schedule whose first release is closest to the rule’s request. <a href="#ordinary-mpc">Forecast-based MPC</a> and <a href="#anticipating-mpc">Stackelberg MPC</a> both penalize water-level extremes and abrupt release changes. The first uses one Ottawa forecast for all candidate schedules. The second uses Ottawa’s predicted response to each one. <a href="#ppo">PPO</a> learns how much to adjust the rule’s request.</p>
+    <p>Two supplementary experiments add a learned estimate of costs beyond the planning horizon, first to <a href="#value-augmented-mpc">MPC</a> and then to <a href="#bva-mpc-formulation">Stackelberg MPC</a>.</p>
     {{ partial "math-topic.html" (dict "section" . "key" "ottawa_optimization" "minor" true) }}
-    {{ partial "next-section.html" (dict "id" "plan-2014-baseline" "label" "Plan 2014 baseline MPC") }}
+    {{ partial "next-section.html" (dict "id" "plan-2014-baseline" "label" "Plan 2014 baseline") }}
   </section>
-  {{ range .methods }}{{ partial "spotlight.html" . }}{{ end }}
+  {{ range .methods }}
+    {{ if eq .strategy "ppo" }}{{ partial "ppo.html" . }}
+    {{ else }}{{ partial "spotlight.html" . }}{{ end }}
+  {{ end }}
   {{ partial "value-augumented-mpc.html" . }}
 </section>

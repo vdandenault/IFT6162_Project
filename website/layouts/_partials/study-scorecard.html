@@ -33,9 +33,9 @@
   <table>
     <caption class="visually-hidden">Annual operating cost in objective points</caption>
     <thead><tr><th scope="col">Policy or reference</th><th scope="col">2017</th><th scope="col">2019</th></tr></thead>
-    <tbody>{{ range slice (slice "plan2014" "Simulated Plan 2014, physical limits") (slice "ordinary" "Forecast-based MPC") (slice "anticipating" "Stackelberg MPC") (slice "ppo" "PPO, five-seed mean") (slice "observed" "Real operations") (slice "capped" "Earlier Plan 2014 baseline") }}
+    <tbody>{{ range slice (slice "plan2014" "Plan 2014 baseline") (slice "ordinary" "Forecast-based MPC") (slice "anticipating" "Stackelberg MPC") (slice "ppo" "PPO, five-seed mean") (slice "observed" "Real operations") }}
       {{ $key := index . 0 }}<tr><th scope="row">{{ index . 1 }}</th>{{ range slice "2017" "2019" }}
-        {{ $case := index $run.years . }}<td>{{ if eq $key "capped" }}{{ printf "%.3f" $case.capped_baseline_cost }}{{ else }}{{ printf "%.3f" (index $case.policies $key).annual_cost }}{{ end }}</td>
+        {{ $case := index $run.years . }}<td>{{ printf "%.3f" (index $case.policies $key).annual_cost }}</td>
       {{ end }}</tr>{{ end }}
     </tbody>
   </table>
@@ -47,6 +47,6 @@
     <summary>See the annual costs and the flood-year cost breakdown</summary>
     {{ partial "study-figure.html" (dict "file" "cost" "label" "the annual cost comparison"
       "alt" "Annual scores from 2001 through 2020 and the five contributions to the cost of simulated and real operations in both flood years."
-      "caption" "The dashed reference shows Vincent’s earlier Plan 2014 baseline. The stacked bars compare costs for the baseline, both MPCs and real operations.") }}
+      "caption" "Each bar shows how much flooding, low water, release changes and the year-end lake level contributed to the annual score.") }}
   </details>
 </figure>

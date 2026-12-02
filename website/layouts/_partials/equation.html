@@ -3,12 +3,12 @@
 {{ partial "equation-heading.html" (dict "id" .id "title" .title "topic" $topic "links" $equation.code "minor" .minor) }}
 {{ with or .intro $equation.intro }}<p>{{ . | markdownify }}</p>{{ end }}
 <div class="display-equation{{ if $equation.number }} has-number{{ end }}">
-  <div class="display-equation__math">
+  <div class="display-equation-math">
     {{ transform.ToMath $equation.latex (dict "displayMode" true) }}
   </div>
 
   {{ with $equation.number }}
-    <div class="display-equation__number">({{ . }})</div>
+    <div class="display-equation-number">({{ . }})</div>
   {{ end }}
 </div>
 {{ with $equation.terms }}

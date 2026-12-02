@@ -4,28 +4,28 @@
          aria-labelledby="title-value-augmented-mpc">
 
   <style>
-    #value-augmented-mpc > .content {
+    .value-augmented-method > .content {
       min-width: 0;
       max-width: none;
     }
 
-    #value-augmented-mpc .va-topic {
+    .value-augmented-method .va-topic {
       min-width: 0;
       margin-top: 2.5rem;
     }
 
-    #value-augmented-mpc .va-topic h4 {
+    .value-augmented-method .va-topic h4 {
       margin: 0 0 0.85rem;
       font-size: 1.2rem;
       font-weight: 650;
     }
 
-    #value-augmented-mpc .va-topic p {
+    .value-augmented-method .va-topic p {
       margin: 0.85rem 0;
       max-width: 78ch;
     }
 
-    #value-augmented-mpc .display-equation {
+    .value-augmented-method .display-equation {
       display: block;
       max-width: 100%;
       min-width: 0;
@@ -35,24 +35,24 @@
       margin: 1rem 0;
     }
 
-    #value-augmented-mpc .va-details {
+    .value-augmented-method .va-details {
       margin: 0.5rem 0;
       font-size: 0.95rem;
     }
 
-    #value-augmented-mpc .va-details summary {
+    .value-augmented-method .va-details summary {
       color: var(--water);
       font-weight: 600;
       cursor: pointer;
       padding: 0.4rem 0;
     }
 
-    #value-augmented-mpc .va-details-content {
+    .value-augmented-method .va-details-content {
       padding: 0.25rem 0 0.75rem 1rem;
       border-left: 1px solid var(--hairline);
     }
 
-    #value-augmented-mpc .va-algorithm {
+    .value-augmented-method .va-algorithm {
       display: block;
       min-width: 0;
       border: 1px solid var(--hairline);
@@ -62,37 +62,37 @@
       border-radius: 3px;
     }
 
-    #value-augmented-mpc .va-algorithm-heading {
+    .value-augmented-method .va-algorithm-heading {
       display: block;
       padding: 0.85rem 1.15rem;
       border-bottom: 1px solid var(--hairline);
     }
 
-    #value-augmented-mpc .va-algorithm-body {
+    .value-augmented-method .va-algorithm-body {
       display: block;
       padding: 1rem 1.15rem;
       line-height: 1.7;
       font-size: 0.95rem;
     }
 
-    #value-augmented-mpc .va-algorithm-body p {
+    .value-augmented-method .va-algorithm-body p {
       max-width: none;
       margin: 0.5rem 0 0.85rem;
     }
 
-    #value-augmented-mpc .va-algorithm-body ol {
+    .value-augmented-method .va-algorithm-body ol {
       display: block;
       margin: 1.15rem 0 0;
       padding-left: 1.8rem;
     }
 
-    #value-augmented-mpc .va-algorithm-body li {
+    .value-augmented-method .va-algorithm-body li {
       display: list-item;
       margin: 0.45rem 0;
       padding-left: 0.25rem;
     }
 
-    #value-augmented-mpc .va-indent {
+    .value-augmented-method .va-indent {
       margin-left: 1rem;
     }
   </style>
@@ -103,12 +103,11 @@
     <hgroup>
       <h3 class="mpc-method-title"
           id="title-value-augmented-mpc">
-        VA-MPC and BVA-MPC
+        MPC with value approximation (VA-MPC)
       </h3>
 
       <p>
-        Exploring alternative approaches to Ontario–Ottawa
-        reservoir management
+        Estimating costs beyond the planning horizon
       </p>
     </hgroup>
 
@@ -171,7 +170,7 @@
 
     <div class="va-topic" id="va-mpc-formulation">
 
-      <h4>Value-augmented MPC (VA-MPC)</h4>
+      <h4>Release optimization</h4>
 
       <p>
         The control
@@ -451,11 +450,21 @@
     </div>
 
 
-    <!-- BILEVEL MPC -->
+  </div>
+  {{ partial "next-section.html" (dict "id" "bva-mpc-formulation" "label" "Stackelberg MPC with value approximation") }}
+</section>
 
-    <div class="va-topic" id="bva-mpc-formulation">
+<section class="spotlight method value-augmented-method"
+         id="bva-mpc-formulation"
+         tabindex="-1"
+         aria-labelledby="title-bva-mpc-formulation">
+  <div class="content">
+    <hgroup>
+      <h3 class="mpc-method-title" id="title-bva-mpc-formulation">Stackelberg MPC with value approximation (BVA-MPC)</h3>
+      <p>Including Ottawa’s response in the value-augmented plan</p>
+    </hgroup>
 
-      <h4>Bilevel value-augmented MPC (BVA-MPC)</h4>
+    <div class="va-topic">
 
       <p>
         Lake Ontario acts as the leader and Ottawa as the
@@ -816,7 +825,7 @@
   </div>
 
   {{ partial "next-section.html"
-     (dict "id" "ppo"
-           "label" "Proximal policy optimization (PPO)") }}
+     (dict "id" "flood-limits"
+           "label" "Physical limits and flood targets") }}
 
 </section>

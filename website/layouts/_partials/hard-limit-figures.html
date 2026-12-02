@@ -11,19 +11,23 @@
   <details class="study-sources">
     <summary>Which annual runs finished?</summary>
     {{ partial "study-figure.html" (dict "file" "hard_limit_completion" "label" "the annual completion figure" "alt" "The baseline and both MPCs completed 48 decisions every year, including both flood years." "caption" "The Plan 2014 baseline and both MPCs completed every year. A flood penalty raises the cost and allows the run to continue.") }}
-    {{ $run := transform.Unmarshal (os.ReadFile "static/physical-replay.json") }}
-    {{ with $run.hard_flood_replays }}
-      <table>
-        <caption>Separate experiment with hard shoreline constraints</caption>
-        <thead><tr><th scope="col">Year</th><th scope="col">Policy</th><th scope="col">Steps completed out of 48</th><th scope="col">Outcome</th></tr></thead>
-        <tbody>{{ range . }}<tr><td>{{ .year }}</td><th scope="row">{{ cond (eq .arm "external_mpc") "Forecast-based MPC" "Stackelberg MPC" }}</th><td>{{ .executed_periods }}</td><td>{{ if eq .status "no_admissible_candidate" }}No candidate passed the forecast checks{{ else if eq .status "commitment_rejected" }}The physical dam check changed the announced release{{ else }}{{ .status | humanize }}{{ end }}</td></tr>{{ end }}</tbody>
-      </table>
-    {{ end }}
   </details>
   <details class="study-sources">
     <summary>How far above target did the water rise?</summary>
     {{ partial "study-figure.html" (dict "file" "flood_case_headroom" "label" "the realized target exceedances" "alt" "Maximum realized water-level exceedance at the Lake Ontario shoreline and Pointe-Claire for the baseline, both MPCs and real operations in both flood years." "caption" "Each bar uses the largest difference between that path’s level and its target over the full year. A negative value means water stayed below target all year.") }}
   </details>
-  <h4 id="hard-constraint-test" tabindex="-1">When both shoreline limits could be met</h4>
-  <p>In a separate test, both MPCs completed 2017 and 2019 within the revised Lake Ontario limits and the original Pointe-Claire limits. We lowered Ottawa’s April 1 and May 1 storage targets to 1.5 and 3.5 billion m³. We replaced Lake Ontario’s fixed 75.50 m quarter-month ceiling with seasonal ceilings on its monthly mean level, including 75.73 m in May. <a href="https://ijc.org/sites/default/files/Docket_68_Order_Sup-RegulationOfLakeOntarioOutlfows-2016-12-08.pdf#page=7">IJC criterion H4</a> · <a href="https://github.com/vdandenault/IFT6162_Project/blob/b38e22356616a082a9678ebe30a4a1de4dfe0cc4/final_plots/README.md">Experiment and figures</a></p>
+  <h4 id="hard-constraint-test" tabindex="-1">What happens when flood targets are hard limits?</h4>
+  <p>The main benchmark charges a penalty for high water. In two separate experiments, each MPC withheld the next release if every candidate plan exceeded a forecast limit. Both tests enforced the same quarter-monthly target at Pointe-Claire.</p>
+  <div class="scorecard-scroll" role="region" aria-label="Hard flood limit experiments" tabindex="0">
+    <table>
+      <caption>Quarter-months completed by each MPC, out of 48</caption>
+      <thead><tr><th scope="col">Lake Ontario limit</th><th scope="col">2017</th><th scope="col">2019</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">75.50 m each quarter-month</th><td>13</td><td>17</td></tr>
+        <tr><th scope="row">Seasonal H4 ceiling on the monthly mean, with lower spring Ottawa storage targets</th><td>48</td><td>48</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>With the fixed ceiling, the first missed release was April 9 in 2017, when the Lake Ontario limit ruled out the remaining plans. In 2019 it was May 9, when the Pointe-Claire limit ruled them out. <a href="{{ "physical-replay.json" | relURL }}">Recorded stops</a></p>
+  <p>For H4 we used the two flood years to choose lower Ottawa storage targets for April 1 and May 1 (1.5 and 3.5 billion m³). Both MPCs met the shoreline limits in both flood years and finished 19 of the 20 benchmark years. In 2020 neither found a feasible plan on February 1. <a href="https://ijc.org/sites/default/files/Docket_68_Order_Sup-RegulationOfLakeOntarioOutlfows-2016-12-08.pdf#page=7">IJC criterion H4</a> · <a href="https://github.com/vdandenault/IFT6162_Project/blob/{{ site.Params.equationCodeBranch }}/website/README.md#seasonal-h4-experiment">H4 results and settings</a></p>
 </section>

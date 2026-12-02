@@ -7,6 +7,7 @@ import shutil
 import struct
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -129,8 +130,8 @@ def scorecard(annual):
     return result
 
 
-def export_figures(folder, digests, destination):
-    """Verify and copy the complete study gallery byte for byte."""
+def export_figures(folder, digests, destination, website_cost):
+    """Copy verified study figures and record the checksum of the website cost figure."""
     if set(digests) != {f"{stem}.png" for stem in FIGURES}:
         raise ValueError("Expected the 17 figures in the investigation gallery")
     metadata = {}
@@ -138,11 +139,15 @@ def export_figures(folder, digests, destination):
         path = folder / filename
         if sha(path) != digest:
             raise ValueError(f"Figure differs from the manifest: {filename}")
+        if filename == "cost.png":
+            path = website_cost
+            digest = sha(path)
         width, height = struct.unpack(">II", path.read_bytes()[16:24])
         metadata[path.stem] = {"sha256": digest, "width": width, "height": height}
     destination.mkdir(parents=True, exist_ok=True)
     for filename in digests:
-        shutil.copyfile(folder / filename, destination / filename)
+        source = website_cost if filename == "cost.png" else folder / filename
+        shutil.copyfile(source, destination / filename)
     return metadata
 
 
@@ -158,7 +163,7 @@ def check_components(annual, path):
 def main():
     """Build the public replay, benchmark comparisons and figure gallery."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", type=Path, help="Investigation checkout containing final_plots/")
+    parser.add_argument("study", type=Path, help="Project repository containing final_plots/")
     parser.add_argument("settled", type=Path, help="Verified run directory containing evaluation/")
     parser.add_argument("historical", type=Path, help="Scored observed_quarter_months.csv")
     parser.add_argument("destination", type=Path, help="Website static directory")
@@ -173,23 +178,28 @@ def main():
         if not matches_text_digest(figures / "reproduction" / name, checksum):
             raise ValueError(f"Figure source differs from the manifest: {name}")
     sys.path[:0] = [str(args.study.resolve() / "src"), str(figures / "reproduction")]
-    from physical_data import prepare, published_baseline  # noqa: PLC0415
+    from annual_cost import website_cost_figure  # noqa: PLC0415
+    from physical_data import prepare  # noqa: PLC0415
 
     root = args.settled / "evaluation"
     runs, annual, periods, hashes = prepare(root, args.historical)
-    capped = published_baseline(hashes)
-    hashes["published/board_weekly_outflows.csv"] = sha(
-        figures / "plot_inputs/board_weekly_outflows.csv"
-    )
-    if set(hashes) != set(manifest["inputs_sha256"]):
+    board_input = "published/board_weekly_outflows.csv"
+    hashes[board_input] = sha(figures / "plot_inputs/board_weekly_outflows.csv")
+    expected_inputs = {
+        key: value
+        for key, value in manifest["inputs_sha256"].items()
+        if not key.startswith("published/") or key == board_input
+    }
+    if hashes.keys() != expected_inputs.keys():
         raise ValueError("Run inputs differ from the reviewed gallery")
-    for name, expected in manifest["inputs_sha256"].items():
+    for name, expected in expected_inputs.items():
         if hashes[name] == expected:
             continue
         if not name.startswith("published/") or not matches_text_digest(
             figures / "plot_inputs" / name.removeprefix("published/"), expected
         ):
             raise ValueError(f"Run input differs from the manifest: {name}")
+        hashes[name] = expected
     if (
         not runs.status.eq("completed").all()
         or len(runs) != manifest["complete_runs"]
@@ -212,13 +222,14 @@ def main():
             np.testing.assert_allclose(
                 event["policies"][key]["annual_cost"], manifest["flood_year_costs"][str(year)][arm]
             )
-        event["capped_baseline_cost"] = float(capped.loc[year])
-        np.testing.assert_allclose(
-            capped.loc[year], manifest["original_baseline_flood_year_costs"][str(year)]
-        )
         years[year] = event
     ottawa_releases = periods.ottawa_executed_release_m3_s.unstack("arm")
     matched_ottawa = ottawa_releases.external_mpc == ottawa_releases.stackelberg_mpc
+    with TemporaryDirectory() as plot_dir:
+        cost_figure = website_cost_figure(annual, Path(plot_dir))
+        gallery = export_figures(
+            figures, manifest["figures_sha256"], args.destination / "physical-figures", cost_figure
+        )
     data = {
         "observed_release_check": checks["observed_release_check"],
         "hard_flood_replays": checks["separate_hard_runs"]["hard/events"],
@@ -235,7 +246,7 @@ def main():
         "training_steps": manifest["design"]["training_decisions_per_seed"],
         "mean_costs": annual.groupby("arm").cost.mean().to_dict(),
         "inputs_sha256": hashes,
-        "manifest_sha256": sha(manifest_path),
+        "manifest_sha256": checks["figure_manifest_sha256"],
         "checks": {
             key: checks[key]
             for key in (
@@ -251,9 +262,7 @@ def main():
             )
             if key in checks
         },
-        "figures": export_figures(
-            figures, manifest["figures_sha256"], args.destination / "physical-figures"
-        ),
+        "figures": gallery,
     }
     data["checks"]["mpc_compared_dates"] = len(matched_ottawa)
     data["checks"]["mpc_matching_ottawa_releases"] = int(matched_ottawa.sum())

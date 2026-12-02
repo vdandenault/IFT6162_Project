@@ -5,9 +5,9 @@ theme = "hugo-story"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 
 [params]
-  equationCodeBranch = "bb0480443573b56485de2f7e77a17039f007a138"
+  equationCodeBranch = "main"
 
 [[module.mounts]]
   source = "static"
   target = "static"
-  files = ["! experiments/peaks-*.json.gz"]
+  files = ["! replay.json", "! experiments/peaks-*.json.gz"]

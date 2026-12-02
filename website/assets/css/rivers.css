@@ -354,9 +354,16 @@
   background: var(--ice);
 }
 
-.confluence-diagram figcaption {
-  margin-top: .9rem;
-  font-size: .9rem;
+.confluence-tributaries {
+  max-width: 36ch;
+  margin-inline: auto;
+}
+
+.tributary-arrow {
+  display: block;
+  margin-block: .25rem;
+  color: var(--muted);
+  font: 400 2rem/1 var(--sans);
 }
 
 .figure-period {

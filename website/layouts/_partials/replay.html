@@ -20,8 +20,8 @@
       {{ range $year, $case := $run.years }}
         <p data-flood-year="{{ $year }}">The two MPCs chose different Lake Ontario releases on <strong>{{ $case.different_releases }} of 48 dates in {{ $year }}</strong>, including {{ $case.different_spring_releases }} of the twelve April–June dates.</p>
       {{ end }}
-      <p>Forecast-based MPC uses previous years’ average Carillon flow for each calendar month after accounting for water already in transit. Stackelberg MPC uses Ottawa’s optimized releases, which can change the predicted Pointe-Claire water level.</p>
-      <p>For PPO we trained five policies (seeds {{ delimit $run.seeds ", " }}), each for {{ lang.FormatNumber 0 $run.training_steps }} decisions. We computed each seed’s cost, peak and exposure on its own trajectory before averaging. The website uses the study’s original figures. <a href="{{ "physical-replay.json" | relURL }}">Plotted values, flow shares and figure checksums</a></p>
+      <p>Across all {{ $run.checks.mpc_compared_dates }} quarter-months, the two MPCs chose different Lake Ontario releases on {{ $run.checks.mpc_different_release_steps }} dates. In this benchmark, Ottawa’s storage and outlet limits gave it the same feasible releases under either Lake Ontario plan. Forecast-based MPC ranked plans using earlier years’ mean Carillon flow for each calendar month. Stackelberg MPC ranked them using Ottawa’s optimized releases.</p>
+      <p>For PPO we trained five policies (seeds {{ delimit $run.seeds ", " }}), each for {{ lang.FormatNumber 0 $run.training_steps }} decisions. We computed each seed’s cost, peak and exposure on its own trajectory before averaging. <a href="{{ "physical-replay.json" | relURL }}">Plotted values, flow shares and figure checksums</a></p>
     </details>
     {{ partial "next-section.html" (dict "id" "caveats" "label" "Caveats and possible improvements") }}
   </div>

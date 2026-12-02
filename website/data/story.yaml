@@ -26,7 +26,7 @@ spotlights:
     content: "The Ottawa operator can store incoming water or release it. In the revised model, 45% of its release reaches Lake St. Louis one quarter-month later. How does changing that release affect the level at Pointe-Claire?"
     note: "In our experiments, we pair historical Lake Ontario conditions with a single reservoir representing the Ottawa River system. We pool the 13 principal reservoirs’ storage and use the monthly discharge measured at Carillon as reservoir inflow."
     style: "geography reverse"
-    next: { id: "lake-ontario-mpcs", label: "Implemented MPCs" }
+    next: { id: "lake-ontario-mpcs", label: "Release policies" }
     image:
       src: "images/ottawa-river.webp"
       alt: "Aerial view of the river channels near Île Perrot, where Ottawa and St. Lawrence waters meet."
@@ -36,10 +36,10 @@ spotlights:
       width: 1200
       height: 800
   - id: lake-ontario-mpcs
-    title: "Implemented MPCs"
+    title: "Release policies"
     methods:
       - id: plan-2014-baseline
-        title: "Plan 2014 baseline MPC"
+        title: "Plan 2014 baseline"
         subtitle: "Follow today’s rule request"
         content: "The official [Plan 2014 rule](#plan-2014) proposes a Lake Ontario release for this quarter-month. Our baseline chooses the feasible schedule whose first release comes closest to that request. It checks whether [Ottawa can respond](#ottawa-river-optimization) and applies the physical checks for ice and head at the dam."
         style: "baseline-method"
@@ -84,17 +84,18 @@ spotlights:
             fields: *policy_replay_fields
             limit: *policy_replay_limits
             finding: *policy_replay_finding
-        next: { id: "value-augmented-mpc", label: "VA-MPC and BVA-MPC" }
-  - id: ppo
-    title: "Proximal policy optimization (PPO)"
-    replay:
-      id: ppo-river
-      title: "Follow the water downstream with PPO"
-      description: "Each of five trained policies adjusted the Plan 2014 request and ran for a full year. PPO mean is their average at each quarter-month. Compare those trajectories with the simulated Plan 2014 baseline. Real operations show the Lake Ontario releases and water levels recorded at both shorelines."
-      policy: ppo
-      fields: *policy_replay_fields
-      limit: *policy_replay_limits
-    next: { id: "flood-limits", label: "Physical limits and flood targets" }
+        next: { id: "ppo", label: "Proximal policy optimization (PPO)" }
+      - id: ppo
+        title: "Proximal policy optimization (PPO)"
+        strategy: ppo
+        replay:
+          id: ppo-river
+          title: "Follow the water downstream with PPO"
+          description: "Each of five trained policies adjusted the Plan 2014 request and ran for a full year. PPO mean is their average at each quarter-month. Compare those trajectories with the simulated Plan 2014 baseline. Real operations show the Lake Ontario releases and water levels recorded at both shorelines."
+          policy: ppo
+          fields: *policy_replay_fields
+          limit: *policy_replay_limits
+        next: { id: "value-augmented-mpc", label: "MPC with value approximation" }
   - id: flood-limits
     title: "Physical limits and flood targets"
     subtitle: "Where did water rise above target?"

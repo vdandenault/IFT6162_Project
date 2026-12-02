@@ -21,11 +21,12 @@
   <div data-weight-results hidden>
     <p class="weight-legend"><span class="selected">Selected weights</span><span class="study">Study weights</span><span class="plan">Plan 2014 baseline</span></p>
     <div class="weight-charts">
-      {{ range $f := slice (slice "ontario_applied_m3_s" "Lake Ontario release" "m³/s") (slice "ontario_end_m" "Lake Ontario level" "m") (slice "pointe_claire_m" "Pointe-Claire level" "m") }}
+      {{ range $f := slice (slice "ontario_applied_m3_s" "Lake Ontario release" "m³/s") (slice "ontario_end_m" "Lake Ontario level" "m") (slice "pointe_claire_m" "Pointe-Claire level relative to target" "m") }}
         <figure data-series="{{ index $f 0 }}"><figcaption>{{ index $f 1 }} <small>({{ index $f 2 }})</small></figcaption><div><canvas role="img" aria-label="{{ index $f 1 }} in {{ index $f 2 }} from April through June"></canvas></div></figure>
       {{ end }}
     </div>
+    <p>At Pointe-Claire, each curve shows the water level minus that run’s <a href="#pointe-claire-target">flood target</a>. Above zero, the level exceeded its target. The table gives the level and target in metres.</p>
     <details><summary>See the spring quarter-month values</summary><div class="weight-scroll" tabindex="0" role="region" aria-label="April–June quarter-month values"><table><caption>Executed releases and water levels from April through June</caption><thead><tr><th>Quarter-month</th><th>Policy weights</th><th>Lake Ontario release (m³/s)</th><th>Lake Ontario level (m)</th><th>Pointe-Claire level (m)</th><th>Pointe-Claire target (m)</th></tr></thead><tbody></tbody></table></div></details>
-    <p>Five choices for each weight give 625 settings per controller and year. Each uses the same initial water, inflows and forecasts. The MPC replans every quarter-month. Plan 2014 follows its own rule. The dotted lines mark the 75.50 m shoreline threshold and the selected MPC’s Pointe-Claire target.</p>
+    <p>The 625 weight combinations use the same January starting conditions and inflows for each controller and year. The MPC replans every quarter-month. The dotted line on Lake Ontario marks 75.50 m.</p>
   </div>
 </section>

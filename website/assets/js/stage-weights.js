@@ -13,6 +13,13 @@ export function springCost(trace, weights) {
   return trace.stage_terms.reduce((cost, value, i) => cost + value * weights[i], 0);
 }
 
+/** Express each Pointe-Claire level relative to the target for that run and date. */
+export function pointeClaireMargin(trace) {
+  return trace.pointe_claire_m.map((level, i) =>
+    Number((level - trace.downstream_target_m[i]).toFixed(2))
+  );
+}
+
 /** Plot verified flood replays for one independently adjustable stage-cost weight per term. */
 export function startWeightExplorer(Chart, theme) {
   const section = document.querySelector("#stage-weights");
@@ -48,15 +55,17 @@ export function startWeightExplorer(Chart, theme) {
     results.hidden = false;
     for (const figure of figureNodes) {
       const field = figure.dataset.series;
+      const relativeToTarget = field === "pointe_claire_m";
       const datasets = paths.map((path, i) => ({
-        label: names[i], data: path[field], borderColor: colors[i], borderDash: dashes[i],
+        label: names[i], data: relativeToTarget ? pointeClaireMargin(path) : path[field],
+        borderColor: colors[i], borderDash: dashes[i],
         borderWidth: i === 0 ? 2.5 : 2, pointRadius: 0, pointHitRadius: 7,
         stepped: field === fields[0] ? "middle" : false, order: i + 1
       }));
       if (field !== fields[0]) {
         datasets.push({
-          label: field === fields[1] ? "Lake Ontario flood threshold" : "Selected Pointe-Claire target",
-          data: field === fields[1] ? Array(periods.length).fill(data.lake_limit) : selected.downstream_target_m,
+          label: relativeToTarget ? "At target" : "Lake Ontario flood threshold",
+          data: Array(periods.length).fill(relativeToTarget ? 0 : data.lake_limit),
           borderColor: theme("limit"), borderWidth: 1.25, borderDash: [2, 3], pointRadius: 0, stepped: true, order: 4
         });
       }
