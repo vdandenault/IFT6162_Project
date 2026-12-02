@@ -217,6 +217,8 @@ def main():
             capped.loc[year], manifest["original_baseline_flood_year_costs"][str(year)]
         )
         years[year] = event
+    ottawa_releases = periods.ottawa_executed_release_m3_s.unstack("arm")
+    matched_ottawa = ottawa_releases.external_mpc == ottawa_releases.stackelberg_mpc
     data = {
         "observed_release_check": checks["observed_release_check"],
         "hard_flood_replays": checks["separate_hard_runs"]["hard/events"],
@@ -253,6 +255,8 @@ def main():
             figures, manifest["figures_sha256"], args.destination / "physical-figures"
         ),
     }
+    data["checks"]["mpc_compared_dates"] = len(matched_ottawa)
+    data["checks"]["mpc_matching_ottawa_releases"] = int(matched_ottawa.sum())
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
     (args.destination / "physical-replay.json").write_bytes(payload.encode())
 

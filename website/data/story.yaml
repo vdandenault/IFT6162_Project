@@ -1,6 +1,7 @@
 banner:
-  subtitle: "IFT-6162 · Fall 2026"
-  title: "Can Lake Ontario reduce flooding by anticipating Ottawa River releases?"
+  eyebrow: "IFT-6162 · Fall 2026"
+  title: "How should Lake Ontario release water when the Ottawa River rises?"
+  subtitle: "Stackelberg cut the baseline operating score by nearly three quarters over 20 years."
   button: { label: "Explore the trajectories", link: "#coupled-replay" }
   next: { id: "overview", label: "The flood problem" }
 
