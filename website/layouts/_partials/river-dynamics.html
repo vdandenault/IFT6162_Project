@@ -1,7 +1,5 @@
 {{ $lake := eq .id "lake-ontario" }}
-{{ $run := transform.Unmarshal (os.ReadFile "static/physical-replay.json") }}
 {{ $model := printf "https://github.com/vdandenault/IFT6162_Project/blob/%s/src/reservoir_control" site.Params.equationCodeBranch }}
-{{ $native := printf "https://github.com/ksemmendinger/loslr_regulation_optimization/blob/%s/functions" $run.native_revision }}
 {{ $balance := cond $lake "lake_balance" "ottawa_balance" }}
 
 <section class="controller-math" aria-label="{{ .title }} equations">
@@ -23,10 +21,7 @@
     </div>
   {{ end }}
   {{ if $lake }}
-    <div class="math-topic">
-      {{ partial "equation.html" (dict "equation" hugo.Data.equations.lake_rating "id" "lake-ontario-outflow" "title" "How we model Lake Ontario outflow") }}
-      <p class="math-source">The Caldwell and Fay open-water rating gives a reference flow at the midpoint lake level. The International Joint Commission documents its coefficient, exponent and elevation adjustment. In the flood replays, the operator chooses a total dam release and the simulator checks its operating limits. <a href="https://www.ijc.org/sites/default/files/Plan2014_CompendiumReport.pdf#page=27">Plan 2014, Annex B2.1</a> · <a href="{{ $native }}/release/ruleCurve.py#L99-L117">Native units</a> · <a href="{{ $model }}/systems/loslr/physics.py#L7-L32">Midpoint model</a></p>
-    </div>
+    {{ partial "math-topic.html" (dict "section" . "key" "lake_candidate_release") }}
   {{ end }}
 
   {{ $topics := slice "lake_horizon" "lake_controls" "lake_cost" "lake_terminal_cost" "lake_constraints" }}

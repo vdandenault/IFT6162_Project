@@ -1,7 +1,9 @@
 <section class="river-details plan-overview" aria-labelledby="plan-2014">
   <div class="river-equations plan-intro">
     <h3 id="plan-2014" tabindex="-1">What is Plan 2014?</h3>
-    <p>Plan 2014 is the International Joint Commission’s plan for regulating Lake Ontario outflow through the Moses–Saunders Dam. Its rule curve uses lake levels and forecast water supplies to project four quarter-month releases. The plan averages them to propose the next release, then applies its operating limits. <a href="https://www.ijc.org/sites/default/files/Plan2014_CompendiumReport.pdf#page=31">Plan 2014 release procedure</a> · <a href="https://www.ijc.org/en/loslrb/who/regulation">How the board sets outflows</a></p>
+    <p>Plan 2014 guides releases at Moses–Saunders Dam. The International Joint Commission’s rule starts from the relationship between Lake Ontario’s level and its outflow before regulation.</p>
+    {{ partial "math-topic.html" (dict "section" (dict "id" "plan-2014" "title" "Plan 2014") "key" "plan_reference_outflow" "minor" true) }}
+    <p>For each of four forecast quarter-months, the rule adjusts the reference outflow upward for wet supplies or downward for dry supplies. It averages the four projected releases to make one request for the current quarter-month, then applies any September adjustment. <a href="https://github.com/ksemmendinger/loslr_regulation_optimization/blob/8b8de9e89487552f8590f4d42d87484e5edc6872/functions/release/ruleCurve.py#L119-L181" target="_blank" rel="noopener">Rule-curve calculation</a> · <a href="https://www.ijc.org/en/loslrb/who/regulation">How the Board sets outflows</a></p>
     <p>In our physical-only experiment, the <a href="#release-policies">simulated Plan 2014 baseline</a> uses the rule’s request and only the ice and minimum-head checks. The same two checks apply to forecast-based MPC, Stackelberg MPC and PPO. In the charts, <strong>Real release</strong> is the water operators actually released and <strong>Real water level</strong> comes from the gauges.</p>
   </div>
   {{ partial "plan-rule-curve.html" . }}

@@ -25,6 +25,9 @@
           {{ end }}</tbody>
         </table>
       </div>
+      {{ if eq $group.years 20 }}
+        <p>For Stackelberg MPC, the operating score changed by {{ replace (printf "%+.1f%%" $group.metrics.cost.anticipating) "-" "−" }} and modeled coastal impacts on the Lake Ontario shoreline changed by {{ replace (printf "%+.1f%%" $group.metrics.upstream_coastal.anticipating) "-" "−" }}. <a href="#operating-score-and-flood-damage">What does that tell us about flood damage?</a></p>
+      {{ end }}
     </details>
   {{ end }}
   <p class="scorecard-key"><span class="score-improved">Teal</span> marks an improvement and <span class="score-worsened">orange</span> a deterioration. Higher hydropower value is favorable. The other four measures favor lower values.</p>

@@ -9,22 +9,40 @@ lake_balance:
     - ['t', 'Quarter-month being simulated.']
     - ['h_t^{\mathrm{LO}},\ h_{t+1}^{\mathrm{LO}}', 'Lake Ontario levels at the start and end of the quarter-month (m, IGLD 1985). The replay rounds the level change to six decimal places before adding it to the starting level.']
     - ['N_t', 'Net total supply to Lake Ontario (m³/s). The planner carries the last observed supply forward. The physical update uses realized supply.']
-    - ['Q_t^{\mathrm{LO}}', 'Total Lake Ontario dam release during the step (m³/s).']
+    - ['Q_t^{\mathrm{LO}}', 'Lake Ontario dam release actually delivered after the operating checks (m³/s).']
     - ['\Delta t', 'One quarter-month, or 657,000 s on the replay’s 365-day clock. Multiplying net inflow by this duration gives the change in stored water (m³). [Replay clock](https://github.com/vdandenault/IFT6162_Project/blob/main/configs/coupled.json#L58-L60).']
     - ['A_{\text{lake}}', 'Effective Lake Ontario surface area, 19,512,900,000 m² (19,512.9 km²). The simulator fixes the ratio of area to step duration at 29,700 m²/s in our flow units, or 2,970 for flows in tens of m³/s. Multiplying that ratio in SI units by 657,000 s gives the area used here. [Simulator conversion](https://github.com/vdandenault/IFT6162_Project/blob/main/src/reservoir_control/systems/loslr/physics.py#L7-L10).']
 
-lake_rating:
+plan_reference_outflow:
   code:
-    - [View code, src/reservoir_control/systems/loslr/simulator.py#L43-L50]
-    - [Constants, src/reservoir_control/systems/loslr/physics.py#L7-L10]
-  latex: 'Q_t^{\mathrm{LO}} = 555.823\left(\frac{h_t^{\mathrm{LO}}+h_{t+1}^{\mathrm{LO}}}{2}-69.509\right)^{3/2} + 10u_t'
+    - [View code, https://github.com/ksemmendinger/loslr_regulation_optimization/blob/8b8de9e89487552f8590f4d42d87484e5edc6872/functions/release/ruleCurve.py#L99-L117]
+    - [Rating source, 'https://www.ijc.org/sites/default/files/Plan2014_CompendiumReport.pdf#page=27']
+  title: Open-water reference outflow
+  id: plan-reference-outflow
+  latex: 'Q_{\mathrm{ref}}(\bar h) = 555.823\,(\bar h-69.509)^{3/2}'
   symbols:
-    - ['Q_t^{\mathrm{LO}}', 'Total modeled Lake Ontario outflow (m³/s).']
-    - ['h_t^{\mathrm{LO}},\ h_{t+1}^{\mathrm{LO}}', 'Starting and ending Lake Ontario levels (m, IGLD 1985). The rating uses their average.']
-    - ['69.509', 'Reference elevation for the outflow model, in metres above mean sea level (IGLD 1985).']
-    - ['3/2', 'Subtract the reference elevation from the average lake level, then multiply that height difference by its square root.']
-    - ['555.823', 'Fitted multiplier for reference outflow in m³/s. The native simulator uses 55.5823 for flow in tens of m³/s.']
-    - ['10u_t', 'Signed adjustment to Lake Ontario’s reference release. Each unit adds 10 m³/s.']
+    - ['Q_{\mathrm{ref}}(\bar h)', 'Estimated outflow at this lake level under pre-regulation, open-water conditions (m³/s).']
+    - ['\bar h', 'Mean of the starting and predicted ending Lake Ontario levels for one forecast quarter-month (m, IGLD 1985).']
+    - ['69.509', 'Reference elevation in metres, including the 0.035 m adjustment for crustal movement.']
+    - ['555.823,\; 3/2', 'The Caldwell and Fay rating raises the height above the reference elevation to the power 3/2. Its multiplier is 555.823 for m³/s and 55.5823 in the simulator’s units of 10 m³/s.']
+
+lake_candidate_release:
+  code:
+    - [View code, src/reservoir_control/experiments/coupled_planning.py#L59-L72]
+    - [Offsets, src/reservoir_control/experiments/coupled_planning.py#L18-L21]
+    - [Dam checks, src/reservoir_control/experiments/fixed_schedule_replay.py#L26-L45]
+  title: From lake level to dam release
+  id: lake-ontario-outflow
+  intro: 'Once [Plan 2014](#plan-reference-outflow) has made its request for this quarter-month, the forecast-based and Stackelberg MPCs try releasing more, less or exactly that amount.'
+  latex: |-
+    Q_t^{\mathrm{candidate}} =
+    \underbrace{Q_t^{\mathrm{Plan\,2014}}}_{\text{Plan 2014 request}}
+    + \underbrace{\delta_t}_{\text{MPC offset in }\mathrm{m^3/s}} .
+  symbols:
+    - ['Q_t^{\mathrm{Plan\,2014}}', 'Release requested by the rule for the current quarter-month, including the September adjustment when it applies (m³/s).']
+    - ['\delta_t', 'Adjustment to the first release in a candidate schedule. The MPCs test 81 offsets from −4,000 to +4,000 m³/s in steps of 100 m³/s.']
+    - ['Q_t^{\mathrm{candidate}}', 'Proposed first release before operating limits (m³/s). If Plan 2014 requests 9,000 m³/s, an offset of +200 m³/s proposes 9,200 m³/s.']
+  example: 'Each MPC scores feasible schedules and announces its chosen first release. The simulator checks that release against ice and dam-head limits with the realized water supply. The delivered flow enters [water balance (1)](#lake-ontario-system-dynamics).'
 
 ottawa_balance:
   code:
@@ -200,7 +218,7 @@ lake_controls:
   symbols:
     - ['\vec{Q}^{\mathrm{LO}}', 'An arrow marks a vector. This vector lists N planned Lake Ontario dam releases in order, one per quarter-month (m³/s).']
     - ['Q_k^{\mathrm{LO}}', 'Lake Ontario release at planning step k. The operator announces step 0. The simulator applies the physical limits with realized supply before delivery. The remaining plan can change at the next decision.']
-  example: 'The revised forecast-based and Stackelberg MPCs test 81 adjustments to the first release, from 4,000 m³/s below to 4,000 m³/s above the current Plan 2014 request, in steps of 100 m³/s. The remaining releases in the ordinary search start at the current rule-curve request.'
+  example: 'In the standard search, the [offset](#lake-ontario-outflow) changes the first requested release. The remaining requests start at the current Plan 2014 value.'
 
 lake_constraints:
   code:

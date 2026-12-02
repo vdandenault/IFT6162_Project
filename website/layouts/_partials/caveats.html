@@ -1,6 +1,11 @@
 <section class="spotlight container caveats" id="caveats" tabindex="-1" aria-labelledby="caveats-title">
   <h2 id="caveats-title">Caveats and possible improvements</h2>
   <div class="content">
+    <h3 id="operating-score-and-flood-damage" tabindex="-1">Does a lower operating score mean less flood damage?</h3>
+    <p>We give the two shorelines equal weight in the <a href="#lake-ontario-cost-function">Lake Ontario stage cost</a>. For one quarter-month, a Lake Ontario level 10 cm above 75.50 m adds 0.01 points. A level 10 cm above the Pointe-Claire target on Lake St. Louis also adds 0.01 points.</p>
+    <p>A lower score shows how well a policy meets the priorities we chose. The same 10 cm can flood different numbers of homes on the two shorelines, and we have not calibrated the weights against observed flood losses. <a href="#stage-weights">Try different flood weights</a>.</p>
+  </div>
+  <div class="content">
     <h3>What does holding water back cost upstream?</h3>
     <p>Storing spring runoff can reduce the flow reaching Lake St. Louis. Ottawa’s storage penalty measures how far the reservoir is from its target. If higher water floods homes or businesses along the Ottawa River, that damage is missing from both the operator’s score and our impact charts.</p>
     <p>We could predict water levels in Ottawa River towns and cities, estimate the flood damage at each level, and include that cost when Ottawa chooses its releases. <a href="#ottawa-river-cost-function">Current Ottawa stage cost</a></p>
