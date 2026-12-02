@@ -172,34 +172,52 @@
 
       <h4>Release optimization</h4>
 
-      <p>
-        The control
-        {{ transform.ToMath `\mathbf{u}=(u_1,\ldots,u_{T-1})` }}
-        is a sequence of continuous release adjustments
-        to Lake Ontario’s <a href="#plan-reference-outflow">open-water reference outflow</a>, over
-        {{ transform.ToMath `T-1=4` }} quarter-months.
-      </p>
+    <p>
+      The control {{ transform.ToMath `\mathbf{u}=(u_0,\ldots,u_{N-1})` }}
+      represents a sequence of Lake Ontario discharges
+      {{ transform.ToMath `u_k=Q_k^{\mathrm{LO}}` }}
+      (m³/s), over a prediction horizon of
+      {{ transform.ToMath `N=4` }} quarter-months,
+      where {{ transform.ToMath `k` }} denotes the prediction index.
+      The system dynamics {{ transform.ToMath `\mathbf{f}_k` }}
+      are given by (1).
+      At each quarter-month {{ transform.ToMath `t\in\{1,\ldots,48\}` }},
+      we solve the following finite-horizon optimal control problem
+      in Bolza form:
+    </p>
 
-      <div class="display-equation">
-        {{ transform.ToMath `
-        \begin{aligned}
-        \min_{\mathbf{u}}\quad
-        &J(\mathbf{u};\theta)
-        =
-        c_T(\mathbf{x}_T;\theta)
-        +\sum_{t=1}^{T-1}c_t(\mathbf{x}_t,u_t)
-        \\
-        \text{s.t.}\quad
-        &\mathbf{x}_{t+1}
-        =\mathbf{f}_t(\mathbf{x}_t,u_t,\mathbf{w}_t),
-        \\
-        &Q_t^{\mathrm{LO}}\geq 0,
-        \\
-        \text{given}\quad
-        &\mathbf{x}_1.
-        \end{aligned}
-        ` (dict "displayMode" true) }}
-      </div>
+    <div class="display-equation">
+      {{ transform.ToMath `
+      \begin{aligned}
+      \min_{\mathbf{u}}\quad
+      &J(\mathbf{u};\theta)
+      =
+      c_N(\mathbf{x}_N;\theta)
+      +\sum_{k=0}^{N-1}c_k(\mathbf{x}_k,u_k)
+      \\
+      \text{s.t.}\quad
+      &\mathbf{x}_{k+1}
+      =\mathbf{f}_k(\mathbf{x}_k,u_k,\mathbf{w}_k),
+      \\
+      &\mathbf{g}_k(\mathbf{x}_k,u_k,\mathbf{w}_k)
+      \leq \mathbf{0},
+      \\
+      \text{given}\quad
+      &\mathbf{x}_0=\mathbf{x}_{\mathrm{current}}.
+      \end{aligned}
+      ` (dict "displayMode" true) }}
+    </div>
+
+    <p>
+      The constraint function {{ transform.ToMath `\mathbf{g}_k` }}
+      represents the Plan 2014 operating limits and discharge
+      non-negativity constraints. The optimization is initialized
+      using the Plan 2014 release decisions as a warm start.
+      Only the first optimal control
+      {{ transform.ToMath `u_0^\star` }} is applied before
+      shifting the prediction horizon forward and solving again
+      from the updated state.
+    </p>
 
 
       <!-- DYNAMICS TOGGLE -->
