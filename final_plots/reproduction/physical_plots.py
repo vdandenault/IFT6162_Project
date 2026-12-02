@@ -268,10 +268,17 @@ def spring_plot(periods, year, output, shoreline_target, *, carillon=False):
         step="mid",
         color="#ebd8bc",
         alpha=0.8,
+        label="Plan 2014 target range across runs",
     )
     for target in (targets.min(axis=1), targets.max(axis=1)):
         ax.step(target.index, target, where="mid", color="#9b7446", lw=1)
-    axes[1, 0].axhline(shoreline_target, color="#9b7446", ls="--", lw=1.3)
+    axes[1, 0].axhline(
+        shoreline_target,
+        color="#9b7446",
+        ls="--",
+        lw=1.3,
+        label=f"{shoreline_target:.2f} m flood threshold",
+    )
     for ax, col, name, unit in zip(
         axes.flat,
         [*RELEASES, *LEVELS],
@@ -292,16 +299,22 @@ def spring_plot(periods, year, output, shoreline_target, *, carillon=False):
         ax.set_title(name, loc="left", fontsize=11, weight="bold")
         ax.set_xticks([10.5, 14.5, 18.5, 22.5], ["Mar", "Apr", "May", "Jun"])
         ax.set_xlim(8.5, 24.5)
+    for level_axis in axes[1]:
+        level_axis.legend(
+            loc="upper left",
+            bbox_to_anchor=(0, -0.17),
+            borderaxespad=0,
+            borderpad=0,
+            frameon=False,
+            fontsize=10,
+        )
     return save(
         fig,
         output,
         f"spring_flood_replay_{year}",
-        "Tan marks the Lake Ontario flood threshold and the range of Pointe-Claire targets. "
-        + (
-            "Ottawa releases are simulated with measured Carillon monthly flow as input."
-            if carillon
-            else "Ottawa releases come from the modeled reservoir."
-        ),
+        "Ottawa releases are simulated with measured Carillon monthly flow as input."
+        if carillon
+        else "Ottawa releases come from the modeled reservoir.",
     )
 
 

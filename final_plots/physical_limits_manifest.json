@@ -210,7 +210,7 @@
     "2019": 0.854690276328179
   },
   "renderer_sha256": {
-    "physical_plots.py": "c9fc1305a0fb3d8e840cf6f387a6f1da65746ebe4a67394194c5a4acdfe35178",
+    "physical_plots.py": "fce7b85782fbaba733bcbdaee2cdb99e3c67ba16f1b5d35b84e7dc85f712d84b",
     "physical_data.py": "f10747242bd4820fd1f537d9e874c716a1e2c8aa68166aaee847efd5d9f29065",
     "plot_style.py": "40557f82aca649502729b04d6d31f88207286968cfb0cfefceb70589ca061c50"
   },
@@ -241,8 +241,8 @@
     "macro_downstream_coastal.png": "d2ba677f3c1f019d104ef85c29dfcb0a308fe3504cc54204ecbe2cd9932d9aed",
     "macro_hydropower_value.png": "65373fb82ab2e4d7ef7e8e436365962583c08805bd589f2a9868ff1deab001e6",
     "macro_recreational_boating.png": "947900185b2e3de5b5a370fac550d7d29dae2180f46807c49a3c41ef2ac08b70",
-    "spring_flood_replay_2017.png": "05a2a4de4900ef01294d20c1549efa29a2bb0a3fef6a0374227564483011ef80",
-    "spring_flood_replay_2019.png": "be2ef73edbc547805f176cc94e463b063d025a0f02e616a3942141def82aaac1",
+    "spring_flood_replay_2017.png": "c2da559a874eec2bb1c38f96896db0263c884c72669caafb9208d5e8b4177e94",
+    "spring_flood_replay_2019.png": "1359abef2ee822caed65a765552784e5869c69119aeccee90bc9d0d9452ea7c6",
     "benchmark_aggregate.png": "4a35fdf26f599c9236c2a130799ca25c6a440f2890dea1f1514c7aa0359b39d2",
     "ontario_stackelberg_aggregate_performance.png": "521380deb0d80d614a5dcb1ce8d1f433ca392b3663369e9d58f825c5bb801c13",
     "hard_limit_completion.png": "1de648fb6152e754db09caa6f7f6f06b4c42df989780a0078e3ab1ac68ba4e18",
