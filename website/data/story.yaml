@@ -84,7 +84,7 @@ spotlights:
             fields: *policy_replay_fields
             limit: *policy_replay_limits
             finding: *policy_replay_finding
-        next: { id: "ppo", label: "Proximal policy optimization (PPO)" }
+        next: { id: "value-augmented-mpc", label: "VA-MPC and BVA-MPC" }
   - id: ppo
     title: "Proximal policy optimization (PPO)"
     replay:

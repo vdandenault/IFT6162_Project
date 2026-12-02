@@ -1,0 +1,53 @@
+<section class="spotlight method value-augmented-method"
+         id="value-augmented-mpc"
+         tabindex="-1"
+         aria-labelledby="title-value-augmented-mpc">
+
+  <div class="content">
+    <hgroup>
+      <h3 class="mpc-method-title" id="title-value-augmented-mpc">
+        VA-MPC and BVA-MPC
+      </h3>
+      <p>Exploring alternative approaches to Ontario–Ottawa reservoir management</p>
+    </hgroup>
+
+    <aside class="value-augmented-note"
+           id="value-augmented-future"
+           aria-labelledby="title-value-augmented-future">
+
+      <h4 id="title-value-augmented-future">
+        Future directions and improvements
+      </h4>
+
+      <p>
+        These extensions have been implemented and explored
+        through preliminary experiments. Further systematic
+        evaluation will help establish their performance and
+        robustness across hydrological conditions.
+      </p>
+    </aside>
+
+    <p>
+      Several questions motivated this exploration:
+    </p>
+
+    <ul>
+      <li>Can a learned terminal value capture costs beyond the planning horizon?</li>
+      <li>Can optimizing over the full bounded continuous decision space reveal better release strategies?</li>
+      <li>What if we minimize economic and environmental costs directly?</li>
+      <li>Can differentiating through Ottawa’s optimal response improve Ontario’s decisions?</li>
+      <li>Can we mitigate flooding without compromising performance in non-flood years?</li>
+    </ul>
+
+    <p>
+      Value-Augmented MPC (VA-MPC) combines finite-horizon
+      control with a learned approximation of the long-term
+      cost-to-go. Bilevel Value-Augmented MPC (BVA-MPC)
+      extends this approach by anticipating Ottawa’s optimal
+      response to Lake Ontario’s proposed releases.
+    </p>
+  </div>
+
+  {{ partial "next-section.html" (dict "id" "ppo" "label" "Proximal policy optimization (PPO)") }}
+
+</section>

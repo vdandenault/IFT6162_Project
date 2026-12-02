@@ -50,6 +50,10 @@
       topics:
         - [stackelberg-formulation, Best response and objective]
         - [stackelberg-ottawa-replay, Downstream replay]
+    - id: value-augmented-mpc
+      label: VA-MPC and BVA-MPC
+      topics:
+        - [value-augmented-future, Future directions and improvements]
 - id: ppo
   label: PPO release policy
   topics:

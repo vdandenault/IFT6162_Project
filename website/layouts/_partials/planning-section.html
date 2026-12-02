@@ -8,4 +8,5 @@
     {{ partial "next-section.html" (dict "id" "plan-2014-baseline" "label" "Plan 2014 baseline MPC") }}
   </section>
   {{ range .methods }}{{ partial "spotlight.html" . }}{{ end }}
+  {{ partial "value-augumented-mpc.html" . }}
 </section>
