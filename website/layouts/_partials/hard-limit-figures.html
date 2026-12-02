@@ -9,15 +9,11 @@
       "alt" (printf "March to June %s, real and simulated Lake Ontario releases and water levels at both shorelines, alongside the simulated Ottawa outlet. %s" . $finding) "caption" $finding) }}
   {{ end }}
   <details class="study-sources">
-    <summary>Which annual runs finished?</summary>
-    {{ partial "study-figure.html" (dict "file" "hard_limit_completion" "label" "the annual completion figure" "alt" "The baseline and both MPCs completed 48 decisions every year, including both flood years." "caption" "The Plan 2014 baseline and both MPCs completed every year. A flood penalty raises the cost and allows the run to continue.") }}
-  </details>
-  <details class="study-sources">
     <summary>How far above target did the water rise?</summary>
     {{ partial "study-figure.html" (dict "file" "flood_case_headroom" "label" "the realized target exceedances" "alt" "Maximum realized water-level exceedance at the Lake Ontario shoreline and Pointe-Claire for the baseline, both MPCs and real operations in both flood years." "caption" "Each bar uses the largest difference between that path’s level and its target over the full year. A negative value means water stayed below target all year.") }}
   </details>
   <h4 id="hard-constraint-test" tabindex="-1">What happens when flood targets are hard limits?</h4>
-  <p>The main benchmark charges a penalty for high water. In two separate experiments, each MPC withheld the next release if every candidate plan exceeded a forecast limit. Both tests enforced the same quarter-monthly target at Pointe-Claire.</p>
+  <p>The main benchmark charges a penalty for high water. In the following experiments, we tried to enforce the flood thresholds as hard constraints. Each MPC withheld the next release if every candidate plan was forecast to exceed at least one limit. Both tests enforced the same quarter-monthly target at Pointe-Claire.</p>
   <div class="scorecard-scroll" role="region" aria-label="Hard flood limit experiments" tabindex="0">
     <table>
       <caption>Quarter-months completed by each MPC, out of 48</caption>
@@ -28,6 +24,6 @@
       </tbody>
     </table>
   </div>
-  <p>With the fixed ceiling, the first missed release was April 9 in 2017, when the Lake Ontario limit ruled out the remaining plans. In 2019 it was May 9, when the Pointe-Claire limit ruled them out. <a href="{{ "physical-replay.json" | relURL }}">Recorded stops</a></p>
-  <p>For H4 we used the two flood years to choose lower Ottawa storage targets for April 1 and May 1 (1.5 and 3.5 billion m³). Both MPCs met the shoreline limits in both flood years and finished 19 of the 20 benchmark years. In 2020 neither found a feasible plan on February 1. <a href="https://ijc.org/sites/default/files/Docket_68_Order_Sup-RegulationOfLakeOntarioOutlfows-2016-12-08.pdf#page=7">IJC criterion H4</a> · <a href="https://github.com/vdandenault/IFT6162_Project/blob/{{ site.Params.equationCodeBranch }}/website/README.md#seasonal-h4-experiment">H4 results and settings</a></p>
+  <p>With the fixed ceiling, both MPCs stopped partway through each flood year because none of the plans they tested at that point met all the constraints. <a href="{{ "physical-replay.json" | relURL }}">Recorded stops</a></p>
+  <p>Both MPCs found plans that met the shoreline limits throughout 2017 and 2019 after we made two changes. We used the International Joint Commission’s H4 criterion to set a seasonal ceiling on Lake Ontario’s monthly mean level. For Ottawa, we used those two flood years to choose lower storage targets of 1.5 billion m³ on April 1 and 3.5 billion m³ on May 1. Both MPCs finished 19 of the 20 benchmark years. In 2020, neither found a feasible plan on February 1. <a href="https://ijc.org/sites/default/files/Docket_68_Order_Sup-RegulationOfLakeOntarioOutlfows-2016-12-08.pdf#page=7">IJC criterion H4</a> · <a href="https://github.com/vdandenault/IFT6162_Project/blob/{{ site.Params.equationCodeBranch }}/website/README.md#seasonal-h4-experiment">H4 results and settings</a></p>
 </section>
