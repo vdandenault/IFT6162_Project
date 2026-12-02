@@ -282,6 +282,34 @@ h1 {
   max-width: 35rem;
 }
 
+/* Exploratory value-augmented controllers. */
+.value-augmented-method {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.value-augmented-method > .content {
+  max-width: none;
+}
+
+.value-augmented-note {
+  margin-top: 1.1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-left: 3px solid color-mix(in srgb, var(--hard-limit) 55%, var(--paper));
+  background: color-mix(in srgb, var(--hard-limit) 5%, var(--paper));
+  color: var(--muted);
+}
+
+.value-augmented-note h4 {
+  margin: 0 0 .55rem;
+  color: var(--ink);
+  font: 650 1rem/1.4 var(--sans);
+}
+
+.value-augmented-note p {
+  max-width: 75ch;
+  font-size: .95rem;
+}
+
 .spotlight hgroup > p, .replay-heading hgroup > p {
   margin-top: .45rem;
   color: var(--water);
@@ -474,6 +502,25 @@ h1 {
   to {
     opacity: 1;
   }
+}
+
+.display-equation.has-number {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.display-equation-math {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.display-equation-number {
+  color: var(--water);
+  font-weight: 600;
+  font-size: 1.1rem;
+  white-space: nowrap;
 }
 .section-nav {
   --nav-hover: color-mix(in srgb, var(--water) 32%, var(--deep));
@@ -818,6 +865,24 @@ h1 {
   fill: var(--map-ground);
   stroke: currentcolor;
   stroke-width: 2.5;
+}
+
+/* A small contrasting halo separates each downstream chevron from the river. */
+.basin-map-flow {
+  fill: none;
+  paint-order: stroke;
+  stroke: var(--map-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 1px var(--map-ground)) drop-shadow(0 0 1px var(--map-ground));
+  pointer-events: none;
+}
+
+.basin-map-flow-key text {
+  fill: currentcolor;
+  font-size: 12px;
+  opacity: 0.85;
 }
 
 .dam-marker {
@@ -1204,9 +1269,16 @@ h1 {
   background: var(--ice);
 }
 
-.confluence-diagram figcaption {
-  margin-top: .9rem;
-  font-size: .9rem;
+.confluence-tributaries {
+  max-width: 36ch;
+  margin-inline: auto;
+}
+
+.tributary-arrow {
+  display: block;
+  margin-block: .25rem;
+  color: var(--muted);
+  font: 400 2rem/1 var(--sans);
 }
 
 .figure-period {
