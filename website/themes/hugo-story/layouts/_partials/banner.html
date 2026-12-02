@@ -5,10 +5,8 @@
       <p class="eyebrow">{{ .eyebrow }}</p>
       <h1 id="project-question">{{ .title }}</h1>
       <p class="hero-answer">{{ .subtitle }}</p>
-      {{ $benchmark := index (where $run.cohorts "label" "All 20 years") 0 }}
-      <p class="intro">Forecast-based MPC reduced the mean annual score by {{ printf "%.1f" (mul -1 $benchmark.metrics.cost.ordinary) }}% against the same simulated Plan 2014 baseline. Ottawa made the same release under both MPCs on {{ $run.checks.mpc_matching_ottawa_releases }} of {{ $run.checks.mpc_compared_dates }} dates. <a href="#policy-scorecard">Compare scores</a> · <a href="#release-agreement">Compare releases</a></p>
-      {{ $spring := (index $run.years "2019").spring }}
-      <p class="intro">The two MPCs had identical flood exposure in spring 2017. In spring 2019, Stackelberg reduced Pointe-Claire exposure from {{ printf "%.2f" $spring.ordinary.pc_exposure }} to {{ printf "%.2f" $spring.anticipating.pc_exposure }} m·quarter-months. Both kept Lake Ontario below {{ printf "%.2f" $run.lake_ontario_limit_m }} m that spring. <a href="#forecast-stage-limits">Spring flood results</a></p>
+      {{ $cost := (index (where $run.cohorts "label" "All 20 years") 0).metrics.cost }}
+      <p class="intro">Compared with the simulated Plan 2014 baseline, forecast-based MPC reduced the mean annual operating score by {{ printf "%.1f" (mul -1 $cost.ordinary) }}% and Stackelberg MPC by {{ printf "%.1f" (mul -1 $cost.anticipating) }}%. <a href="#policy-scorecard">Compare scores</a></p>
       <div class="banner-actions">
         <a class="primary-button" href="{{ .button.link }}">{{ .button.label }}</a>
         {{ partial "next-section.html" .next }}
