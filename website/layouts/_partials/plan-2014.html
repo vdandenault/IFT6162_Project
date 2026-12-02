@@ -1,11 +1,11 @@
-<section class="river-details" aria-labelledby="plan-2014">
-  <div class="river-equations">
+<section class="river-details plan-overview" aria-labelledby="plan-2014">
+  <div class="river-equations plan-intro">
     <h3 id="plan-2014" tabindex="-1">What is Plan 2014?</h3>
     <p>Plan 2014 is the International Joint Commission’s plan for regulating Lake Ontario outflow through the Moses–Saunders Dam. Its rule curve uses lake levels and forecast water supplies to project four quarter-month releases. The plan averages them to propose the next release, then applies its operating limits. <a href="https://www.ijc.org/sites/default/files/Plan2014_CompendiumReport.pdf#page=31">Plan 2014 release procedure</a> · <a href="https://www.ijc.org/en/loslrb/who/regulation">How the board sets outflows</a></p>
     <p>In our physical-only experiment, the <a href="#release-policies">simulated Plan 2014 baseline</a> uses the rule’s request and only the ice and minimum-head checks. The same two checks apply to forecast-based MPC, Stackelberg MPC and PPO. In the charts, <strong>Real release</strong> is the water operators actually released and <strong>Real water level</strong> comes from the gauges.</p>
   </div>
   {{ partial "plan-rule-curve.html" . }}
-  <div class="river-equations">
+  <div class="river-equations plan-target">
     {{ partial "equation-heading.html" (dict "id" "pointe-claire-target" "title" "The flood target at Pointe-Claire" "minor" true
         "links" (slice (slice "View code" "src/reservoir_control/systems/loslr/coupled.py#L65-L80"))) }}
     <p>The equations use two-letter labels for Lake Ontario (LO), Pointe-Claire on Lake St. Louis (PC) and the Ottawa River (OR). At the start of quarter-month {{ transform.ToMath "k" }}, the Lake Ontario level {{ transform.ToMath `h_k^{\mathrm{LO}}` }} sets the Plan 2014 flood target {{ transform.ToMath `F(h_k^{\mathrm{LO}})` }} for the Pointe-Claire level {{ transform.ToMath `h_k^{\mathrm{PC}}` }}. The target rises in steps as Lake Ontario rises. All elevations are in metres (IGLD 1985).</p>

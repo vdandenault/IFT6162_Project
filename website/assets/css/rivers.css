@@ -210,8 +210,31 @@
   margin-top: 1rem;
 }
 
-.plan-target-figure {
-  align-self: center;
+@media (width > 48rem) {
+  .plan-overview {
+    grid-template-areas:
+      "intro  curve"
+      "target curve"
+      "target diagram";
+    grid-template-rows: auto 1fr auto;
+    row-gap: 1.5rem;
+  }
+
+  .plan-intro {
+    grid-area: intro;
+  }
+
+  .plan-overview > .river-graph {
+    grid-area: curve;
+  }
+
+  .plan-target {
+    grid-area: target;
+  }
+
+  .plan-target-figure {
+    grid-area: diagram;
+  }
 }
 
 .flood-photo img, .plan-target-figure img {
@@ -352,12 +375,12 @@
   font-size: .98rem;
 }
 
-.figure-data:not(.visually-hidden) {
+.figure-data:not(.visually-hidden), .curve-details {
   margin-top: .5rem;
   font-size: .9rem;
 }
 
-.figure-data summary {
+.figure-data summary, .curve-details summary {
   color: var(--water);
   font-weight: 600;
   padding-block: .4rem;
@@ -365,6 +388,10 @@
 
 .figure-data table {
   margin-block: .5rem;
+}
+
+.curve-details p + p {
+  margin-top: .5rem;
 }
 
 .curve-zoom {
