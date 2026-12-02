@@ -17,7 +17,16 @@
   </div>
   <div class="content">
     <h3>How accurately can we predict flooding at Pointe-Claire?</h3>
-    <p>The simulator converts combined flow into the level at Pointe-Claire. The replay uses 4.5% of the archived non-Ontario inflow for smaller tributaries and 45% of the modeled Ottawa outlet for the Ottawa contribution. Carillon discharge already reflects upstream regulation and intervening runoff. Treating it as inflow to one controllable reservoir gives the model access to water that real upstream dams cannot all intercept. Monthly averages also smooth shorter peaks. We score real operations using Pointe-Claire gauge readings and Lake Ontario levels reconstructed from six gauges. <a href="#confluence">Flow shares and sources</a> · <a href="#pointe-claire-water-level">Pointe-Claire rating equation</a></p>
+    <p>
+      In August and September 2019, water flowed from Lake St. Louis back into Lake of Two Mountains through both connecting channels. Our model always sends water the other way.
+      We assume 45% of the modeled Ottawa release reaches Lake St. Louis, and we estimate smaller tributaries at 4.5% of the recorded inflow from sources other than Lake Ontario.
+      Those estimates come from historical flow studies. Holding them fixed means we miss changes like the 2019 reversal.
+    </p>
+    <p>
+      <a href="https://donnees.montreal.ca/dataset/7ec7db2d-72e5-405c-a9ae-7f4269758178/resource/65d4697f-a459-4d5f-9d9a-23678ec4d29a/download/2019_rsma_water_report_en.pdf#page=2">2019 channel observations</a> ·
+      <a href="https://publications.gc.ca/collections/collection_2016/eccc/En40-216-57-1998-eng.pdf#page=30">Ottawa flow study</a> ·
+      <a href="https://publications.gc.ca/collections/collection_2020/eccc/en40/En40-429-1992-fra.pdf#page=28">Tributary water budget</a>
+    </p>
   </div>
   {{ partial "next-section.html" (dict "id" "technology" "label" "Project technology") }}
 </section>

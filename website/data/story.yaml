@@ -1,5 +1,5 @@
 banner:
-  eyebrow: "IFT-6162 · Fall 2026"
+  eyebrow: "IFT-6162 / Reinforcement Learning, Optimal Control / Université de Montréal / Fall 2026"
   title: "How should Lake Ontario release water when the Ottawa River rises?"
   subtitle: "Stackelberg cut the baseline operating score by nearly three quarters over 20 years."
   button: { label: "Explore the trajectories", link: "#coupled-replay" }

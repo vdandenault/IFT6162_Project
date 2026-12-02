@@ -2,19 +2,27 @@
   <h2 id="technology-title">How the project is built</h2>
   <div class="technology-columns">
     <div>
-      <h3>Simulation and control</h3>
-      <p>Python 3.12 runs each controller against the same river simulator. pandas prepares the quarter-month records, NumPy represents release schedules and storage trajectories, and Gymnasium defines the release action space. SciPy checks whether Ottawa can meet the constraints and solves for its lowest-cost feasible release schedule.</p>
-      <p><a href="https://github.com/vdandenault/IFT6162_Project/blob/{{ site.Params.equationCodeBranch }}/pyproject.toml">Simulation dependencies</a> · <a href="https://github.com/vdandenault/IFT6162_Project/blob/{{ site.Params.equationCodeBranch }}/src/reservoir_control/systems/ottawa/hard_follower.py">Ottawa solver</a></p>
+      <h3>How we ran the simulations</h3>
+      <p>
+        We started with the Lake Ontario–St. Lawrence River simulator, added a reservoir to represent the Ottawa River, and wrote our controllers in Python 3.12.
+        We used pandas to line up the water records and NumPy to track releases and storage.
+        SciPy finds the lowest-cost release schedule Ottawa can carry out.
+      </p>
+      <p>
+        <a href="https://github.com/ksemmendinger/loslr_regulation_optimization">Original simulator</a> ·
+        <a href="https://github.com/ksemmendinger/loslr_regulation_optimization/blob/8b8de9e89487552f8590f4d42d87484e5edc6872/input/historic/1900_2020/12month_sqAR.txt">Lake Ontario supplies and forecasts</a> ·
+        <a href="https://www.ottawariver.ca/information/historical-data-summaries-water-levels-and-flows/ottawa-river-at-carillon/">Monthly Ottawa River flows at Carillon</a>
+      </p>
     </div>
     <div>
-      <h3>From verified runs to this page</h3>
-      <p>Python checks the saved runs and exports JSON. The flood-year replay uses the simulated quarter-month trajectories alongside the real releases and water levels. The stage-cost explorer looks up the closed-loop response for the four selected weights, controller and year. Chart.js draws the trajectories. Hugo builds the static page and typesets LaTeX with KaTeX.</p>
-      <p>CSS variables set the shared palette. Node.js runs the preview and build tools. ESLint checks JavaScript and Stylelint checks CSS. <a href="{{ "physical-replay.json" | relURL }}">Plotted data</a> · <a href="https://gohugo.io/">Hugo</a> · <a href="https://www.chartjs.org/">Chart.js</a></p>
-      <details>
-        <summary>Website credits and licenses</summary>
-        {{ os.ReadFile "themes/hugo-story/LICENSE.md" | markdownify }}
-        <p><a href="{{ "fonts/spectral-LICENSE.txt" | relURL }}">Spectral font license</a> · <a href="{{ "fonts/dm-sans-LICENSE.txt" | relURL }}">DM Sans font license</a> · <a href="{{ "js/chart-licenses.txt" | relURL }}">Chart library licenses</a></p>
-      </details>
+      <h3>How we built this page</h3>
+      <p>
+        We built this page with Hugo. KaTeX typesets our LaTeX equations, Chart.js draws the cost-weight comparisons, and our own JavaScript animates the river replays.
+        The figures read results we’ve already checked in Python. We preview the site with Node.js and check the code with ESLint and Stylelint.
+        We adapted the banner and section layouts from <a href="https://github.com/caressofsteel/hugo-story">Hugo Story by CaressOfSteel</a>,
+        based on <a href="https://html5up.net/story">Story by AJ at HTML5 UP</a>, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.
+      </p>
+      <p><a href="https://github.com/vdandenault/IFT6162_Project/tree/main/website">Website source</a></p>
     </div>
   </div>
 </section>
