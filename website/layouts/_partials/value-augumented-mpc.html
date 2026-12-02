@@ -3,13 +3,115 @@
          tabindex="-1"
          aria-labelledby="title-value-augmented-mpc">
 
+  <style>
+    #value-augmented-mpc > .content {
+      min-width: 0;
+      max-width: none;
+    }
+
+    #value-augmented-mpc .va-topic {
+      min-width: 0;
+      margin-top: 2.5rem;
+    }
+
+    #value-augmented-mpc .va-topic h4 {
+      margin: 0 0 0.85rem;
+      font-size: 1.2rem;
+      font-weight: 650;
+    }
+
+    #value-augmented-mpc .va-topic p {
+      margin: 0.85rem 0;
+      max-width: 78ch;
+    }
+
+    #value-augmented-mpc .display-equation {
+      display: block;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-x: auto;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    #value-augmented-mpc .va-details {
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    #value-augmented-mpc .va-details summary {
+      color: var(--water);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.4rem 0;
+    }
+
+    #value-augmented-mpc .va-details-content {
+      padding: 0.25rem 0 0.75rem 1rem;
+      border-left: 1px solid var(--hairline);
+    }
+
+    #value-augmented-mpc .va-algorithm {
+      display: block;
+      min-width: 0;
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--water);
+      background: var(--panel);
+      margin: 1.25rem 0;
+      border-radius: 3px;
+    }
+
+    #value-augmented-mpc .va-algorithm-heading {
+      display: block;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    #value-augmented-mpc .va-algorithm-body {
+      display: block;
+      padding: 1rem 1.15rem;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    #value-augmented-mpc .va-algorithm-body p {
+      max-width: none;
+      margin: 0.5rem 0 0.85rem;
+    }
+
+    #value-augmented-mpc .va-algorithm-body ol {
+      display: block;
+      margin: 1.15rem 0 0;
+      padding-left: 1.8rem;
+    }
+
+    #value-augmented-mpc .va-algorithm-body li {
+      display: list-item;
+      margin: 0.45rem 0;
+      padding-left: 0.25rem;
+    }
+
+    #value-augmented-mpc .va-indent {
+      margin-left: 1rem;
+    }
+  </style>
+
+
   <div class="content">
+
     <hgroup>
-      <h3 class="mpc-method-title" id="title-value-augmented-mpc">
+      <h3 class="mpc-method-title"
+          id="title-value-augmented-mpc">
         VA-MPC and BVA-MPC
       </h3>
-      <p>Exploring alternative approaches to Ontario–Ottawa reservoir management</p>
+
+      <p>
+        Exploring alternative approaches to Ontario–Ottawa
+        reservoir management
+      </p>
     </hgroup>
+
 
     <aside class="value-augmented-note"
            id="value-augmented-future"
@@ -25,18 +127,35 @@
         evaluation will help establish their performance and
         robustness across hydrological conditions.
       </p>
+
     </aside>
+
 
     <p>
       Several questions motivated this exploration:
     </p>
 
     <ul>
-      <li>Can a learned terminal value capture costs beyond the planning horizon?</li>
-      <li>Can optimizing over the full bounded continuous decision space reveal better release strategies?</li>
-      <li>What if we minimize economic and environmental costs directly?</li>
-      <li>Can differentiating through Ottawa’s optimal response improve Ontario’s decisions?</li>
-      <li>Can we mitigate flooding without compromising performance in non-flood years?</li>
+      <li>
+        Can a learned terminal value capture costs beyond
+        the planning horizon?
+      </li>
+      <li>
+        Can optimizing over the full bounded continuous
+        decision space reveal better release strategies?
+      </li>
+      <li>
+        What if we minimize economic and environmental
+        costs directly?
+      </li>
+      <li>
+        Can differentiating through Ottawa’s optimal
+        response improve Ontario’s decisions?
+      </li>
+      <li>
+        Can we mitigate flooding without compromising
+        performance in non-flood years?
+      </li>
     </ul>
 
     <p>
@@ -46,8 +165,658 @@
       extends this approach by anticipating Ottawa’s optimal
       response to Lake Ontario’s proposed releases.
     </p>
+
+
+    <!-- VALUE-AUGMENTED MPC -->
+
+    <div class="va-topic" id="va-mpc-formulation">
+
+      <h4>Value-augmented MPC (VA-MPC)</h4>
+
+      <p>
+        The control
+        {{ transform.ToMath `\mathbf{u}=(u_1,\ldots,u_{T-1})` }}
+        is a sequence of continuous release adjustments
+        to Lake Ontario’s preproject flow, over
+        {{ transform.ToMath `T-1=4` }} quarter-months.
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \begin{aligned}
+        \min_{\mathbf{u}}\quad
+        &J(\mathbf{u};\theta)
+        =
+        c_T(\mathbf{x}_T;\theta)
+        +\sum_{t=1}^{T-1}c_t(\mathbf{x}_t,u_t)
+        \\
+        \text{s.t.}\quad
+        &\mathbf{x}_{t+1}
+        =\mathbf{f}_t(\mathbf{x}_t,u_t,\mathbf{w}_t),
+        \\
+        &Q_t^{\mathrm{LO}}\geq 0,
+        \\
+        \text{given}\quad
+        &\mathbf{x}_1.
+        \end{aligned}
+        ` (dict "displayMode" true) }}
+      </div>
+
+
+      <!-- DYNAMICS TOGGLE -->
+
+      <details class="va-details">
+
+        <summary>System dynamics and control</summary>
+
+        <div class="va-details-content">
+
+          <p>
+            Before applying operating limits, the requested
+            release is
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            Q_t^{\mathrm{req}}
+            =
+            A\left(
+            \frac{h_t+\widehat h_{t+1}}{2}-h_0
+            \right)^{3/2}
+            +10u_t.
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            The preliminary level is obtained by solving
+            the implicit water balance:
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            \widehat h_{t+1}
+            =
+            h_t+
+            \frac{
+            \widehat Q_t^{\mathrm{NTS}}
+            -Q_t^{\mathrm{req}}
+            }{c}.
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            After applying the operating limits, the
+            regulated release determines the next state:
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            h_{t+1}
+            =
+            h_t+
+            \frac{
+            \widehat Q_t^{\mathrm{NTS}}
+            -Q_t^{\mathrm{LO}}
+            }{c}.
+            ` (dict "displayMode" true) }}
+          </div>
+
+        </div>
+
+      </details>
+
+
+      <!-- STAGE COST TOGGLE -->
+
+      <details class="va-details">
+
+        <summary>Stage cost</summary>
+
+        <div class="va-details-content">
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            c_t(\mathbf{x}_t,u_t)
+            =
+            \sum_{j=1}^{4}
+            w_jc_{t,j}(\mathbf{x}_t,u_t).
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            The four performance indicators account for
+            upstream coastal impacts, downstream coastal
+            impacts, negative hydropower value and
+            recreational boating impacts.
+          </p>
+
+        </div>
+
+      </details>
+
+
+      <!-- CONSTRAINTS TOGGLE -->
+
+      <details class="va-details">
+
+        <summary>Operating constraints</summary>
+
+        <div class="va-details-content">
+
+          <p>
+            Releases are subject to the Plan 2014 limits
+            for ice stability, navigation, minimum flow,
+            release stability and downstream flooding.
+          </p>
+
+          <p>
+            For instance, the Pointe-Claire flood limit
+            determines a maximum Ontario release from
+            the upstream lake level and the predicted
+            downstream inflows.
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            Q_t^{F}
+            =
+            \frac{604}{\rho_t}
+            \left(
+            F(h_t^{\mathrm{LO}})-16.57
+            \right)^{1/0.58}
+            -\mathrm{SLON}_t.
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            The Plan 2014 limits are incorporated into
+            the forward simulation, including their
+            priorities and rounding conventions.
+            The explicit optimization constraint requires
+            nonnegative regulated releases.
+          </p>
+
+          <p>
+            SLON forecasts are held fixed within
+            each VA-MPC optimization.
+          </p>
+
+        </div>
+
+      </details>
+
+
+      <p style="margin-top:1.25rem">
+        The resulting nonlinear program is solved using
+        sequential least-squares quadratic programming
+        (SLSQP). Only the first control is applied
+        before replanning.
+      </p>
+
+    </div>
+
+
+    <!-- TERMINAL COST -->
+
+    <div class="va-topic" id="va-terminal-value">
+
+      <h4>Learning the terminal cost</h4>
+
+      <p>
+        To account for costs beyond the planning horizon,
+        we approximate the terminal cost using a linear
+        combination of basis functions:
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        c_T(\mathbf{x}_T;\theta)
+        =
+        \lambda_V
+        \left[
+        \boldsymbol{\phi}(\mathbf{x}_T)
+        -
+        \boldsymbol{\phi}(\mathbf{x}_{\mathrm{ref}})
+        \right]^\top\theta.
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        The coefficients are estimated from simulated
+        transitions using the Galerkin method, through
+        least-squares temporal difference learning (LSTD).
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \begin{aligned}
+        A_N
+        &=
+        \sum_{i=1}^{N}
+        \boldsymbol{\phi}_i
+        (\boldsymbol{\phi}_i
+        -\gamma\boldsymbol{\phi}_{i+1})^\top,
+        \\
+        b_N
+        &=
+        \sum_{i=1}^{N}
+        \boldsymbol{\phi}_i c_i,
+        \\
+        (A_N+N\eta I)\theta
+        &=b_N.
+        \end{aligned}
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        Here, {{ transform.ToMath `\gamma=0.98` }}
+        discounts future costs and
+        {{ transform.ToMath `\eta=10^{-6}` }}
+        regularizes the linear system.
+        The coefficients are initialized from historical
+        Plan 2014 simulations and updated online.
+      </p>
+
+
+      <details class="va-details">
+
+        <summary>Basis functions and numerical stabilization</summary>
+
+        <div class="va-details-content">
+
+          <p>
+            The full basis contains 13 features describing
+            lake level, seasonality and hydrological forecasts.
+            Upstream coastal impacts use a restricted
+            10-feature basis without explicit SLON features.
+          </p>
+
+          <p>
+            Each weighted performance indicator is fitted
+            separately and the resulting coefficients
+            are combined into the terminal cost.
+            Small singular values are floored when necessary
+            to limit the condition number to 3000.
+          </p>
+
+          <p>
+            The fitted parameters remain fixed during
+            each trajectory optimization.
+          </p>
+
+        </div>
+
+      </details>
+
+    </div>
+
+
+    <!-- BILEVEL MPC -->
+
+    <div class="va-topic" id="bva-mpc-formulation">
+
+      <h4>Bilevel value-augmented MPC (BVA-MPC)</h4>
+
+      <p>
+        Lake Ontario acts as the leader and Ottawa as the
+        follower. Unlike VA-MPC, the leader now optimizes
+        executable release commitments
+        {{ transform.ToMath `\mathbf{u}^{\mathrm{LO}}` }}
+        rather than adjustments to the preproject flow.
+      </p>
+
+      <p>
+        Ottawa computes its optimal release trajectory
+        {{ transform.ToMath `\mathbf{u}^{\mathrm{OR}\star}` }}
+        in response to each candidate Ontario trajectory.
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \begin{aligned}
+        \min_{\mathbf{u}^{\mathrm{LO}}}\quad
+        &J_{\mathrm{LO}}
+        (\mathbf{u}^{\mathrm{LO}},
+         \mathbf{u}^{\mathrm{OR}\star};\theta)
+        \\
+        \text{s.t.}\quad
+        &\mathbf{g}_{\mathrm{LO}}
+        (\mathbf{u}^{\mathrm{LO}},
+         \mathbf{u}^{\mathrm{OR}\star})
+        \leq 0.
+        \end{aligned}
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        The follower response is obtained by solving
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \begin{aligned}
+        \min_{\mathbf{u}^{\mathrm{OR}}}\quad
+        &J_{\mathrm{OR}}(\mathbf{u}^{\mathrm{OR}})
+        \\
+        \text{s.t.}\quad
+        &\mathbf{g}_{\mathrm{OR}}
+        (\mathbf{u}^{\mathrm{OR}};
+         \mathbf{u}^{\mathrm{LO}})
+        \leq 0.
+        \end{aligned}
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        Ontario retains the value-augmented objective.
+        Ottawa minimizes deviations from its storage
+        and release targets.
+        The two problems are coupled through the
+        downstream flow constraints at Lake St. Louis.
+      </p>
+
+
+      <!-- COUPLED CONSTRAINTS TOGGLE -->
+
+      <details class="va-details">
+
+        <summary>Coupled constraints and downstream capacity</summary>
+
+        <div class="va-details-content">
+
+          <p>
+            Ontario’s release commitments must be
+            nonnegative, satisfy their bounds and remain
+            consistent with the Plan 2014 operating limits.
+          </p>
+
+          <p>
+            Ottawa’s constraints include reservoir
+            storage bounds, release bounds and
+            the available downstream capacity:
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            Q_t^{\mathrm{LO}}
+            +0.45Q_{t-1}^{\mathrm{OR}}
+            +b_t
+            \leq
+            C_t(\mathbf{u}^{\mathrm{LO}}).
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            The capacity is recomputed from the candidate
+            Ontario trajectory and the Pointe-Claire
+            flood limit. The first Ottawa arrival is
+            determined by water already in transit.
+          </p>
+
+          <p>
+            Consequently, SLON depends on Ottawa’s
+            optimal response rather than remaining
+            fixed during the leader’s optimization.
+          </p>
+
+        </div>
+
+      </details>
+
+
+      <!-- FOLLOWER QP AND KKT TOGGLE -->
+
+      <details class="va-details">
+
+        <summary>Follower quadratic program and KKT conditions</summary>
+
+        <div class="va-details-content">
+
+          <p>
+            Eliminating Ottawa’s linear storage dynamics
+            yields a quadratic program in the normalized
+            release trajectory {{ transform.ToMath `\mathbf{z}` }}:
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            \begin{aligned}
+            \min_{\mathbf{z}}\quad
+            &\frac12\mathbf{z}^\top H\mathbf{z}
+            +\mathbf{q}^\top\mathbf{z}
+            \\
+            \text{s.t.}\quad
+            &A\mathbf{z}
+            \leq\mathbf{b}(\mathbf{u}^{\mathrm{LO}}).
+            \end{aligned}
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            The corresponding KKT conditions are
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            \begin{aligned}
+            H\mathbf{z}^{\star}
+            +\mathbf{q}+A^\top\lambda&=0,
+            \\
+            A\mathbf{z}^{\star}-\mathbf{b}&\leq0,
+            \\
+            \lambda&\geq0,
+            \\
+            \lambda_i
+            (A\mathbf{z}^{\star}-\mathbf{b})_i&=0.
+            \end{aligned}
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            Collecting the primal variables and active
+            multipliers into
+            {{ transform.ToMath `\mathbf{y}` }},
+            we write the active KKT system as
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            F(\mathbf{y},\mathbf{u}^{\mathrm{LO}})=0.
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            For a regular, locally fixed active set,
+            the implicit function theorem gives
+          </p>
+
+          <div class="display-equation">
+            {{ transform.ToMath `
+            \begin{aligned}
+            \frac{d\mathbf{y}^{\star}}
+            {d\mathbf{u}^{\mathrm{LO}}}
+            &=-K^{-1}G,
+            \\
+            K&=\frac{\partial F}{\partial\mathbf{y}},
+            \qquad
+            G=\frac{\partial F}
+            {\partial\mathbf{u}^{\mathrm{LO}}}.
+            \end{aligned}
+            ` (dict "displayMode" true) }}
+          </div>
+
+          <p>
+            This gives the sensitivity of Ottawa’s optimal
+            release trajectory to Ontario’s decisions.
+            Numerical derivatives are used when this
+            sensitivity cannot be certified.
+          </p>
+
+        </div>
+
+      </details>
+
+
+      <p style="margin-top:1.25rem">
+        The leader minimizes its objective by accounting
+        for both the direct effect of its releases and
+        the indirect effect through Ottawa’s response:
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \begin{aligned}
+        \frac{dJ_{\mathrm{LO}}}
+        {d\mathbf{u}^{\mathrm{LO}}}
+        &=
+        \frac{\partial J_{\mathrm{LO}}}
+        {\partial\mathbf{u}^{\mathrm{LO}}}
+        \\
+        &\quad+
+        \frac{\partial J_{\mathrm{LO}}}
+        {\partial\mathbf{u}^{\mathrm{OR}}}
+        \frac{d\mathbf{u}^{\mathrm{OR}\star}}
+        {d\mathbf{u}^{\mathrm{LO}}}.
+        \end{aligned}
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        The outer SLSQP solver uses these sensitivities
+        to improve Ontario’s trajectory, solving Ottawa’s
+        quadratic program at each candidate evaluation.
+      </p>
+
+    </div>
+
+
+    <!-- ALGORITHM -->
+
+    <div class="va-topic" id="va-mpc-algorithm">
+
+      <div class="va-algorithm">
+
+        <div class="va-algorithm-heading">
+
+          <strong style="color:var(--water)">
+            Algorithm 1
+          </strong>
+
+          &nbsp; (VA-MPC / BVA-MPC)
+
+        </div>
+
+        <div class="va-algorithm-body">
+
+          <p>
+            <strong>Input:</strong>
+            Initial state
+            {{ transform.ToMath `\mathbf{x}_1` }},
+            horizon {{ transform.ToMath `T` }},
+            stage costs {{ transform.ToMath `c_t` }},
+            terminal cost parameters
+            {{ transform.ToMath `\theta` }},
+            controller type.
+          </p>
+
+          <p>
+            <strong>Output:</strong>
+            State and release trajectories.
+          </p>
+
+          <ol>
+
+            <li>
+              Initialize terminal cost estimator
+              from historical transitions.
+            </li>
+
+            <li>
+              <strong>for</strong> each decision epoch
+              {{ transform.ToMath `k` }}
+              <strong>do</strong>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                Observe
+                {{ transform.ToMath `\mathbf{x}_k` }}
+                and obtain forecasts.
+              </div>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                Estimate
+                {{ transform.ToMath `\theta` }}
+                using LSTD.
+              </div>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                <strong>if</strong> VA-MPC
+                <strong>then</strong>
+                solve the constrained trajectory
+                optimization using SLSQP.
+              </div>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                <strong>else</strong>
+                solve the bilevel problem using SLSQP
+                and Ottawa’s optimal response.
+              </div>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                <strong>end if</strong>
+              </div>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                Execute the first control(s) of the
+                accepted trajectory.
+              </div>
+            </li>
+
+            <li>
+              <div class="va-indent">
+                Observe the realized transition and
+                update the LSTD statistics.
+              </div>
+            </li>
+
+            <li>
+              <strong>end for</strong>
+            </li>
+
+            <li>
+              <strong>return</strong>
+              realized trajectories and costs.
+            </li>
+
+          </ol>
+
+        </div>
+
+      </div>
+
+      <p class="math-source">
+        Setting {{ transform.ToMath `\lambda_V=0` }}
+        removes terminal value augmentation.
+        Both methods use local constrained optimization.
+      </p>
+
+    </div>
+
   </div>
 
-  {{ partial "next-section.html" (dict "id" "ppo" "label" "Proximal policy optimization (PPO)") }}
+  {{ partial "next-section.html"
+     (dict "id" "ppo"
+           "label" "Proximal policy optimization (PPO)") }}
 
 </section>
