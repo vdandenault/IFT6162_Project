@@ -1,9 +1,5 @@
 import matplotlib.pyplot as plt
 
-EXT = "external_mpc"
-STK = "stackelberg_mpc"
-COLORS = {EXT: "#AB5A2B", STK: "#087E83"}
-LABELS = {EXT: "External-ranked MPC", STK: "Stackelberg MPC"}
 INK = "#172D3D"
 MUTED = "#4E6473"
 GRID = "#DCE6EA"

@@ -20,13 +20,6 @@ FIELDS = {
     "ottawa_release_m3_s": "ottawa_executed_release_m3_s",
     "ottawa_storage_m3": "ottawa_end_storage_m3",
 }
-POLICIES = {
-    "plan2014": "rule_curve",
-    "ordinary": "external_mpc",
-    "anticipating": "stackelberg_mpc",
-    "ppo": "ppo",
-    "observed": "observed",
-}
 METRICS = [
     "cost",
     "upstream_coastal",
@@ -68,10 +61,10 @@ def matches_text_digest(path, expected):
     )
 
 
-def flood_year(traces, annual, year, threshold):
+def flood_year(traces, annual, year, threshold, policy_ids):
     """Compute the shown trajectory means and the means of seed-specific spring outcomes."""
     policies, spring = {}, {}
-    for key, arm in POLICIES.items():
+    for key, arm in policy_ids.items():
         rows = traces[(traces.year == year) & (traces.arm == arm)]
         curve = rows.groupby("period")[list(FIELDS.values())].mean()
         policies[key] = {
@@ -100,7 +93,7 @@ def flood_year(traces, annual, year, threshold):
     }
 
 
-def scorecard(annual):
+def scorecard(annual, policy_ids):
     """Compare each policy’s cohort mean with the rule-curve baseline under the same settings."""
     years = set(annual.index.get_level_values("year"))
     result = []
@@ -120,7 +113,7 @@ def scorecard(annual):
                         key: float(change.loc[arm, metric])
                         if pd.notna(change.loc[arm, metric])
                         else None
-                        for key, arm in POLICIES.items()
+                        for key, arm in policy_ids.items()
                         if key != "plan2014"
                     }
                     for metric in METRICS
@@ -174,6 +167,16 @@ def main():
     if not matches_text_digest(manifest_path, checks["figure_manifest_sha256"]):
         raise ValueError("The study manifest differs from the independently verified run")
     manifest = json.loads(manifest_path.read_bytes())
+    # Read archived IDs from the verified manifest to validate the saved runs.
+    (forecast_arm,) = set(manifest["plotted_simulated_policies"]) - {"rule_curve", "stackelberg_mpc"}
+    policy_ids = {
+        "plan2014": "rule_curve",
+        "ordinary": forecast_arm,
+        "anticipating": "stackelberg_mpc",
+        "ppo": "ppo",
+        "observed": "observed",
+    }
+    published_ids = {forecast_arm: "forecast_mpc"}
     for name, checksum in manifest["renderer_sha256"].items():
         if not matches_text_digest(figures / "reproduction" / name, checksum):
             raise ValueError(f"Figure source differs from the manifest: {name}")
@@ -215,16 +218,16 @@ def main():
     traces = pd.concat([simulated, observed], ignore_index=True)
     years = {}
     for year in (2017, 2019):
-        event = flood_year(traces, annual, year, threshold)
+        event = flood_year(traces, annual, year, threshold, policy_ids)
         if event["different_releases"] != checks["flood_year_mpc_different_steps"][str(year)]:
             raise ValueError(f"MPC release count differs from verification for {year}")
-        for key, arm in POLICIES.items():
+        for key, arm in policy_ids.items():
             np.testing.assert_allclose(
                 event["policies"][key]["annual_cost"], manifest["flood_year_costs"][str(year)][arm]
             )
         years[year] = event
     ottawa_releases = periods.ottawa_executed_release_m3_s.unstack("arm")
-    matched_ottawa = ottawa_releases.external_mpc == ottawa_releases.stackelberg_mpc
+    matched_ottawa = ottawa_releases[forecast_arm] == ottawa_releases.stackelberg_mpc
     with TemporaryDirectory() as plot_dir:
         cost_figure = website_cost_figure(annual, Path(plot_dir))
         gallery = export_figures(
@@ -232,19 +235,22 @@ def main():
         )
     data = {
         "observed_release_check": checks["observed_release_check"],
-        "hard_flood_replays": checks["separate_hard_runs"]["hard/events"],
+        "hard_flood_replays": [
+            {**run, "arm": published_ids.get(run["arm"], run["arm"])}
+            for run in checks["separate_hard_runs"]["hard/events"]
+        ],
         "background_share": manifest["design"]["background_inflow_share"],
         "ottawa_lake_share": manifest["design"]["ottawa_lake_share"],
         "ottawa_storage": manifest["design"].get("ottawa_storage"),
         "carillon": manifest["design"].get("carillon"),
         "years": years,
-        "cohorts": scorecard(annual),
+        "cohorts": scorecard(annual, policy_ids),
         "seeds": manifest["ppo_seeds"],
         "native_revision": manifest["native_commit"],
         "vincent_base": checks["vincent_commit"],
         "lake_ontario_limit_m": threshold,
         "training_steps": manifest["design"]["training_decisions_per_seed"],
-        "mean_costs": annual.groupby("arm").cost.mean().to_dict(),
+        "mean_costs": annual.groupby("arm").cost.mean().rename(index=published_ids).to_dict(),
         "inputs_sha256": hashes,
         "manifest_sha256": checks["figure_manifest_sha256"],
         "checks": {

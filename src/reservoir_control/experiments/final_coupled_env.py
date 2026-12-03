@@ -4,7 +4,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium.spaces import Box
 
-from reservoir_control.experiments.coupled_planning import MPC_ARMS, CoupledPlanner
+from reservoir_control.controllers.mpc.forecast_and_stackelberg import MPC_ARMS, CoupledPlanner
 from reservoir_control.experiments.fixed_schedule_replay import replay_steps
 from reservoir_control.systems.loslr.adapter import decision_time
 from reservoir_control.systems.loslr.coupled import f_limit_target, operating_cost

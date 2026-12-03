@@ -1,0 +1,5 @@
+# Missing input for the published figure gallery
+
+The full gallery needs Daniel’s verified `observed_quarter_months.csv`. It contains 960 quarter-month records from 2001–2020 with recorded Lake Ontario releases and measured water levels on Lake Ontario and at Pointe-Claire. Daniel’s historical runbook identifies it as `work/runs/observed-operating-cost-2026-11-30/observed_quarter_months.csv` in his local study archive. [Historical runbook](https://github.com/vdandenault/IFT6162_Project/blob/a310e9fef61b80cd352ca1fdd812ea99719f2506/comparisons/historical_water_levels/README.md)
+
+The renderer takes this CSV via `--historical`. It also needs the `evaluation/events/` and `evaluation/reserved/` directories, each containing `plan.json`, `runs.csv`, and `trajectories.csv`. The clean-room run regenerated both directories, so the historical CSV is the only input still needed from Daniel for this gallery. Its expected SHA-256 is listed under `historical_quarter_months` in the figure manifest. [Rendering command](README.md#regenerate-the-figures) · [Published figure manifest](final_plots/physical_limits_manifest.json)

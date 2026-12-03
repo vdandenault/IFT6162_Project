@@ -10,10 +10,6 @@ data/*
 !data/contents.yaml
 !data/equations.yaml
 !data/river_map.json
-!data/mpc_audit.json
-!data/hard_flood.json
-!data/scorecard.yaml
-!data/shared_benchmark.json
 
 # The exporter verifies these study figures against the physical-only manifest.
 !static/physical-figures/*.png

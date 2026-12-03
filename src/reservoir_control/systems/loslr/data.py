@@ -9,7 +9,6 @@ from typing import Mapping
 import numpy as np
 import pandas as pd
 
-from reservoir_control.study_config import REPO_ROOT
 from reservoir_control.systems.loslr.native import (
     BASELINE_CONFIG,
     INPUT_FILE,
@@ -17,6 +16,7 @@ from reservoir_control.systems.loslr.native import (
     NativeReference,
     default_checkout,
 )
+from reservoir_control.utils import REPO_ROOT
 
 # Upstream uses this balance convention, not variable Gregorian quarter lengths.
 BALANCE_CONVERSION = 2970.0

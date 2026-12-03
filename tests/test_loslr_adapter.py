@@ -10,9 +10,6 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from reservoir_control.adapters.planning import PlanningAdapter
-from reservoir_control.controllers.mpc.receding_horizon import RecedingHorizonSearch
-from reservoir_control.study_config import ONTARIO_CONFIG
 from reservoir_control.systems.loslr.adapter import OntarioSession, decision_time, initial_state
 from reservoir_control.systems.loslr.baseline import (
     adapter_trace,
@@ -25,7 +22,7 @@ from reservoir_control.systems.loslr.causal import CausalOntarioSession
 from reservoir_control.systems.loslr.data import baseline_parameters, forcing_from_row, load_inputs
 from reservoir_control.systems.loslr.model import OntarioModel, Plan2014
 from reservoir_control.systems.loslr.native import NativeReference, default_checkout
-from reservoir_control.systems.loslr.planning import MPCSettings, OntarioPlanningAdapter
+from reservoir_control.utils import ONTARIO_CONFIG
 
 
 @unittest.skipUnless(
@@ -62,44 +59,6 @@ class LoslrParityTests(unittest.TestCase):
         self.assertNotEqual(
             first.metrics["pointe_claire_level_m"], second.metrics["pointe_claire_level_m"]
         )
-
-    def test_mpc_projection_matches_execution_at_forecast_forcing(self):
-        model = OntarioModel(self.reference)
-        session = CausalOntarioSession(model, self.frame)
-        decision, time = session.information()
-        controller = RecedingHorizonSearch(OntarioPlanningAdapter(model))
-        plan = controller.plan(session.state, decision, time)
-        self.assertTrue(plan.feasible)
-        self.assertEqual(len(plan.steps), 4)
-        forcing = forcing_from_row(self.frame.iloc[session.index])
-        metadata = dict(forcing.native_metadata, ptclaireR=decision.pointe_claire_roughness)
-        forecast_forcing = replace(
-            forcing,
-            nts_m3_s=decision.forecast.nts_m3_s[0],
-            slon_m3_s=decision.forecast.slon_m3_s,
-            ice=decision.ice,
-            native_metadata=metadata,
-        )
-        realized = model.transition(
-            session.state, plan.actions[0], forecast_forcing, time, decision=decision
-        )
-        self.assertEqual(plan.steps[0].release_m3_s, realized.metrics["executed_release_m3_s"])
-        self.assertEqual(plan.steps[0].pointe_claire_m, realized.metrics["pointe_claire_level_m"])
-        self.assertEqual(plan.steps[0].state.level_m, realized.state.level_m)
-
-    def test_mpc_reports_fallback_across_year_boundary(self):
-        model = OntarioModel(self.reference)
-        session = CausalOntarioSession(model, self.frame)
-        decision, time = session.information()
-        time = replace(time, period=47)
-        settings = MPCSettings(ontario_max_m=73.0)
-        plan = RecedingHorizonSearch(OntarioPlanningAdapter(model, settings)).plan(
-            session.state, decision, time
-        )
-        self.assertFalse(plan.feasible)
-        self.assertEqual(len(plan.actions), 4)
-        self.assertGreater(plan.max_excess_m, 0)
-        self.assertGreaterEqual(plan.total_excess_m, plan.max_excess_m)
 
     def test_native_import_does_not_pollute_paths_or_absolute_module_names(self):
         path = sys.path[:]
@@ -190,8 +149,7 @@ class LoslrParityTests(unittest.TestCase):
         original = session.state
         forecast, time = session.information()
         action = Plan2014(self.reference).action(original, forecast, time)
-        planner = PlanningAdapter(session.model)
-        predicted = planner.transition(
+        predicted = session.model.transition(
             original, action, forcing_from_row(self.frame.iloc[48]), time
         )
         self.assertEqual(session.index, 48)

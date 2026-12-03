@@ -27,11 +27,11 @@ from physical_data import (
 )
 from plot_style import BG, GRID, INK, MUTED, style
 
-from reservoir_control.evaluation.provenance import digest
+from reservoir_control.utils import digest
 
 POLICIES = {
     "rule_curve": ("Plan 2014 baseline", "#3a5c85", "-"),
-    "external_mpc": ("Forecast-based MPC", "#b85828", "-"),
+    "forecast_mpc": ("Forecast-based MPC", "#b85828", "-"),
     "stackelberg_mpc": ("Stackelberg MPC", "#047f76", "--"),
     HISTORY: ("Real operations", "#262d35", ":"),
 }
@@ -89,7 +89,7 @@ def draw(ax, x, y, arm, markers=False):
         y,
         color=color,
         ls=line,
-        lw=2.4 if arm == "external_mpc" else 1.65,
+        lw=2.4 if arm == "forecast_mpc" else 1.65,
         marker="o" if markers else None,
         markersize=3,
         alpha=0.96,

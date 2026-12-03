@@ -6,8 +6,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from reservoir_control.evaluation.provenance import digest
 from reservoir_control.systems.loslr.coupled import f_limit_target, load_protocol, operating_cost
+from reservoir_control.utils import digest
 
 YEARS = tuple(range(2001, 2021))
 FLOODS = (2017, 2019)
@@ -16,7 +16,7 @@ COHORTS = {
     "Other 18 years": tuple(y for y in YEARS if y not in FLOODS),
     "All 20 years": YEARS,
 }
-ARMS = ("rule_curve", "external_mpc", "stackelberg_mpc", "ppo")
+ARMS = ("rule_curve", "forecast_mpc", "stackelberg_mpc", "ppo")
 HISTORY = "observed"
 KEY = ["year", "arm", "seed"]
 METRICS = {
