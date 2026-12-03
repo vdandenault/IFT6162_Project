@@ -9,7 +9,11 @@
       max-width: none;
     }
 
-    .value-augmented-method .va-topic {
+    #value-augmented-mpc p {
+      max-width: none;
+    }
+
+    #value-augmented-mpc .va-topic {
       min-width: 0;
       margin-top: 2.5rem;
     }
@@ -22,7 +26,7 @@
 
     .value-augmented-method .va-topic p {
       margin: 0.85rem 0;
-      max-width: 78ch;
+      max-width: none;
     }
 
     .value-augmented-method .display-equation {
@@ -95,6 +99,16 @@
     .value-augmented-method .va-indent {
       margin-left: 1rem;
     }
+    #value-augmented-mpc .va-constraint-table th,
+    #value-augmented-mpc .va-constraint-table td {
+      text-align: left;
+      padding: .4rem .5rem;
+      font-size: .85rem;
+    }
+
+    .va-constraint-table {
+      width: 100%;
+    }
   </style>
 
 
@@ -122,9 +136,7 @@
 
       <p>
         These extensions have been implemented and explored
-        through preliminary experiments. Further systematic
-        evaluation will help establish their performance and
-        robustness across hydrological conditions.
+        through preliminary experiments.
       </p>
 
     </aside>
@@ -177,8 +189,9 @@
       represents a sequence of Lake Ontario discharges
       {{ transform.ToMath `u_k=Q_k^{\mathrm{LO}}` }}
       (m³/s), over a prediction horizon of
-      {{ transform.ToMath `N=4` }} quarter-months,
-      where {{ transform.ToMath `k` }} denotes the prediction index.
+      {{ transform.ToMath `N` }} quarter-months,
+      where {{ transform.ToMath `k\in\{0,\ldots,N-1\}` }}
+      denotes the prediction index.
       The system dynamics {{ transform.ToMath `\mathbf{f}_k` }}
       are given by (1).
       At each quarter-month {{ transform.ToMath `t\in\{1,\ldots,48\}` }},
@@ -210,262 +223,259 @@
 
     <p>
       The constraint function {{ transform.ToMath `\mathbf{g}_k` }}
-      represents the Plan 2014 operating limits and discharge
-      non-negativity constraints. The optimization is initialized
+      represents the Plan 2014 operating constraints. The optimization is initialized
       using the Plan 2014 release decisions as a warm start.
-      Only the first optimal control
-      {{ transform.ToMath `u_0^\star` }} is applied before
-      shifting the prediction horizon forward and solving again
-      from the updated state.
+      Only the first optimal control {{ transform.ToMath `u_0^\star` }} is applied before
+      shifting the prediction horizon forward and solving again from the updated state.
+    </p>
+    <p>
+      In the forecast-based VA-MPC implementation, the prediction
+      horizon is set to four quarter-months
+      ({{ transform.ToMath `N=4` }}).
+      The non-Ontario inflows to Lake St. Louis
+      {{ transform.ToMath `\hat{I}_{k\mid t}` }}
+      (SLON), consisting primarily of the Ottawa River contribution
+      and smaller tributary inflows, are obtained directly from the
+      quarter-month forecasts available in the dataset.
+      Under the routing model introduced above, SLON corresponds to
+      {{ transform.ToMath `0.45Q_{t-1}^{\mathrm{OR}}+b_t` }},
+      such that
+      {{ transform.ToMath `Q_t^{\mathrm{PC}}=Q_t^{\mathrm{LO}}+I_t` }}.
     </p>
 
-
-      <!-- DYNAMICS TOGGLE -->
-
-      <details class="va-details">
-
-        <summary>System dynamics and control</summary>
-
-        <div class="va-details-content">
-
-          <p>
-            Each unit of the VA-MPC control adds 10 m³/s to the reference outflow.
-            The resulting release request, before operating limits, is
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            Q_t^{\mathrm{req}}
-            =
-            A\left(
-            \frac{h_t+\widehat h_{t+1}}{2}-h_0
-            \right)^{3/2}
-            +10u_t.
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            The preliminary level is obtained by solving
-            the implicit water balance:
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            \widehat h_{t+1}
-            =
-            h_t+
-            \frac{
-            \widehat Q_t^{\mathrm{NTS}}
-            -Q_t^{\mathrm{req}}
-            }{c}.
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            After applying the operating limits, the
-            regulated release determines the next state:
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            h_{t+1}
-            =
-            h_t+
-            \frac{
-            \widehat Q_t^{\mathrm{NTS}}
-            -Q_t^{\mathrm{LO}}
-            }{c}.
-            ` (dict "displayMode" true) }}
-          </div>
-
-        </div>
-
-      </details>
-
-
-      <!-- STAGE COST TOGGLE -->
-
-      <details class="va-details">
-
-        <summary>Stage cost</summary>
-
-        <div class="va-details-content">
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            c_t(\mathbf{x}_t,u_t)
-            =
-            \sum_{j=1}^{4}
-            w_jc_{t,j}(\mathbf{x}_t,u_t).
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            The four performance indicators account for
-            upstream coastal impacts, downstream coastal
-            impacts, negative hydropower value and
-            recreational boating impacts.
-          </p>
-
-        </div>
-
-      </details>
-
-
-      <!-- CONSTRAINTS TOGGLE -->
-
-      <details class="va-details">
-
-        <summary>Operating constraints</summary>
-
-        <div class="va-details-content">
-
-          <p>
-            Releases are subject to the Plan 2014 limits
-            for ice stability, navigation, minimum flow,
-            release stability and downstream flooding.
-          </p>
-
-          <p>
-            For instance, the Pointe-Claire flood limit
-            determines a maximum Ontario release from
-            the upstream lake level and the predicted
-            downstream inflows.
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            Q_t^{F}
-            =
-            \frac{604}{\rho_t}
-            \left(
-            F(h_t^{\mathrm{LO}})-16.57
-            \right)^{1/0.58}
-            -\mathrm{SLON}_t.
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            The Plan 2014 limits are incorporated into
-            the forward simulation, including their
-            priorities and rounding conventions.
-            The explicit optimization constraint requires
-            nonnegative regulated releases.
-          </p>
-
-          <p>
-            SLON forecasts are held fixed within
-            each VA-MPC optimization.
-          </p>
-
-        </div>
-
-      </details>
-
-
-      <p style="margin-top:1.25rem">
-        The resulting nonlinear program is solved using
-        sequential least-squares quadratic programming
-        (SLSQP). Only the first control is applied
-        before replanning.
-      </p>
-
-    </div>
-
-
-    <!-- TERMINAL COST -->
-
-    <div class="va-topic" id="va-terminal-value">
-
-      <h4>Learning the terminal cost</h4>
+    <details class="va-details">
+      <summary>Operating constraints and KKT formulation</summary>
 
       <p>
-        To account for costs beyond the planning horizon,
-        we approximate the terminal cost using a linear
-        combination of basis functions:
+        Using the Lake Ontario dynamics (1), the water level
+        at the next quarter-month is given by:
       </p>
 
       <div class="display-equation">
         {{ transform.ToMath `
-        c_T(\mathbf{x}_T;\theta)
+        h_{k+1}^{\mathrm{LO}}
         =
-        \lambda_V
-        \left[
-        \boldsymbol{\phi}(\mathbf{x}_T)
-        -
-        \boldsymbol{\phi}(\mathbf{x}_{\mathrm{ref}})
-        \right]^\top\theta.
+        h_k^{\mathrm{LO}}
+        +
+        \frac{\Delta t}{A_{\mathrm{lake}}}
+        \left(N_k-u_k\right).
         ` (dict "displayMode" true) }}
       </div>
 
       <p>
-        The coefficients are estimated from simulated
-        transitions using the Galerkin method, through
-        least-squares temporal difference learning (LSTD).
+        The Plan 2014 operating limits are expressed as explicit
+        inequalities evaluated along the predicted trajectory:
+      </p>
+
+      <div style="display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            align-items: center;">
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \mathbf{g}_k(\mathbf{u})=
+        \begin{bmatrix}
+          u_k-Q_k^I\\
+          u_k-Q_k^L\\
+          Q_k^M-u_k\\
+          Q_k^{J^-}-u_k\\
+          u_k-Q_k^{J^+}\\
+          u_k-Q_k^F\\
+          -u_k
+        \end{bmatrix}
+        \leq\mathbf{0}.
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <table class="va-constraint-table">
+        <thead>
+          <tr>
+            <th>Limit</th>
+            <th>Operating constraint</th>
+            <th>Inequality</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>I</td>
+            <td>Ice stability</td>
+            <td>{{ transform.ToMath `u_k\leq Q_k^I` }}</td>
+          </tr>
+          <tr>
+            <td>L</td>
+            <td>Navigation and channel capacity</td>
+            <td>{{ transform.ToMath `u_k\leq Q_k^L` }}</td>
+          </tr>
+          <tr>
+            <td>M</td>
+            <td>Minimum downstream flow</td>
+            <td>{{ transform.ToMath `u_k\geq Q_k^M` }}</td>
+          </tr>
+          <tr>
+            <td>J−</td>
+            <td>Maximum release decrease</td>
+            <td>{{ transform.ToMath `u_k\geq Q_k^{J^-}` }}</td>
+          </tr>
+          <tr>
+            <td>J+</td>
+            <td>Maximum release increase</td>
+            <td>{{ transform.ToMath `u_k\leq Q_k^{J^+}` }}</td>
+          </tr>
+          <tr>
+            <td>F</td>
+            <td>Downstream flood protection</td>
+            <td>{{ transform.ToMath `u_k\leq Q_k^F` }}</td>
+          </tr>
+          <tr>
+            <td>Q</td>
+            <td>Non-negativity</td>
+            <td>{{ transform.ToMath `u_k\geq 0` }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+      <p>
+        Starting with the Lagrangian
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \mathcal{L}(\mathbf{u},\boldsymbol{\lambda};\theta)
+        =
+        J(\mathbf{u};\theta)
+        +
+        \boldsymbol{\lambda}^{\top}\mathbf{g}(\mathbf{u}),
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        a second-order approximation of the Lagrangian and a
+        first-order linearization of the constraints yield the
+        quadratic programming subproblem
       </p>
 
       <div class="display-equation">
         {{ transform.ToMath `
         \begin{aligned}
-        A_N
-        &=
-        \sum_{i=1}^{N}
-        \boldsymbol{\phi}_i
-        (\boldsymbol{\phi}_i
-        -\gamma\boldsymbol{\phi}_{i+1})^\top,
-        \\
-        b_N
-        &=
-        \sum_{i=1}^{N}
-        \boldsymbol{\phi}_i c_i,
-        \\
-        (A_N+N\eta I)\theta
-        &=b_N.
+        \min_{\Delta\mathbf{u}}\quad&
+        \nabla_{\mathbf{u}}J^\top\Delta\mathbf{u}
+        +
+        \frac{1}{2}\Delta\mathbf{u}^\top B_i\Delta\mathbf{u}\\
+        \text{s.t.}\quad&
+        \mathbf{g}(\mathbf{u})
+        +
+        D_{\mathbf{u}}\mathbf{g}(\mathbf{u})\Delta\mathbf{u}
+        \leq\mathbf{0},
         \end{aligned}
         ` (dict "displayMode" true) }}
       </div>
 
       <p>
-        Here, {{ transform.ToMath `\gamma=0.98` }}
-        discounts future costs and
-        {{ transform.ToMath `\eta=10^{-6}` }}
-        regularizes the linear system.
-        The coefficients are initialized from historical
-        Plan 2014 simulations and updated online.
+        SQP and SLSQP were tested, yielding comparable local objective values.
       </p>
+    </details>
 
+      <!-- STAGE COST TOGGLE -->
 
       <details class="va-details">
 
-        <summary>Basis functions and numerical stabilization</summary>
+      <summary>Stage cost</summary>
 
-        <div class="va-details-content">
+      <p>
+        The stage cost combines upstream coastal impacts,
+        downstream coastal impacts, negative hydropower value
+        and recreational boating costs. Given the predicted water
+        levels obtained through the system dynamics and routing
+        equations, the tabulated impacts are evaluated using
+        piecewise cubic interpolants:
+      </p>
 
-          <p>
-            The full basis contains 13 features describing
-            lake level, seasonality and hydrological forecasts.
-            Upstream coastal impacts use a restricted
-            10-feature basis without explicit SLON features.
-          </p>
+      <div class="display-equation">
+        {{ transform.ToMath `
+        P_i^\ell(h_k^\ell)
+        =
+        \begin{bmatrix}
+        1 &
+        h_k^\ell-h_i^\ell &
+        (h_k^\ell-h_i^\ell)^2 &
+        (h_k^\ell-h_i^\ell)^3
+        \end{bmatrix}
+        \boldsymbol{\alpha}_i^\ell,
+        \qquad
+        h_k^\ell\in[h_i^\ell,h_{i+1}^\ell].
+        ` (dict "displayMode" true) }}
+      </div>
 
-          <p>
-            Each weighted performance indicator is fitted
-            separately and the resulting coefficients
-            are combined into the terminal cost.
-            Small singular values are floored when necessary
-            to limit the condition number to 3000.
-          </p>
+      <p>
+        The interpolants are constructed independently of the MPC
+        prediction horizon using the Plan 2014 simulator's lookup
+        tables for each location and, where applicable, each month.
+        At prediction step {{ transform.ToMath `k` }}, they are evaluated
+        at the predicted water level {{ transform.ToMath `h_k^\ell` }}
+        at location {{ transform.ToMath `\ell` }}.
+        Hydropower is evaluated using the original analytical equations.
+      </p>
 
-          <p>
-            The fitted parameters remain fixed during
-            each trajectory optimization.
-          </p>
+    </details>
 
+
+    <details class="va-details">
+
+      <summary>Terminal cost</summary>
+
+      <div class="va-details-content">
+
+        <p>
+          The value function uses five basis functions
+          representing the water level and its seasonal dependence:
+        </p>
+
+        <div class="display-equation">
+          {{ transform.ToMath `
+          \boldsymbol{\phi}(h^{LO},q)
+          =
+          \begin{bmatrix}
+          1\\
+          \bar h\\
+          \bar h^2\\
+          \bar h\sin(\omega_q)\\
+          \bar h\cos(\omega_q)
+          \end{bmatrix},
+          \qquad
+          \omega_q=\frac{2\pi(q-1)}{48}.
+          ` (dict "displayMode" true) }}
         </div>
 
-      </details>
+        <p>
+          Here, {{ transform.ToMath `\bar h=h^{LO}-h_{\mathrm{ref}}` }}
+          denotes the centered Lake Ontario water level,
+          and q the calendar quarter-month.
+        </p>
 
-    </div>
+        <p>
+          The value function is fitted to the estimated cost-to-go
+          using observed transitions:
+        </p>
+
+        <div class="display-equation">
+          {{ transform.ToMath `
+          y_t=c_t+\gamma\boldsymbol{\phi}_{t+1}^\top\theta,
+          \qquad
+          \sum_t
+          \boldsymbol{\phi}_t
+          (y_t-\boldsymbol{\phi}_t^\top\theta)=0.
+          ` (dict "displayMode" true) }}
+        </div>
+
+        <p>
+          LSTD solves this linear system for the coefficients
+          using all accumulated transitions.
+        </p>
+
+    </details>
 
 
   </div>
@@ -485,17 +495,10 @@
     <div class="va-topic">
 
       <p>
-        Lake Ontario acts as the leader and Ottawa as the
-        follower. Unlike VA-MPC, the leader now optimizes
-        executable release commitments
-        {{ transform.ToMath `\mathbf{u}^{\mathrm{LO}}` }}
-        rather than adjustments to the preproject flow.
-      </p>
-
-      <p>
-        Ottawa computes its optimal release trajectory
-        {{ transform.ToMath `\mathbf{u}^{\mathrm{OR}\star}` }}
-        in response to each candidate Ontario trajectory.
+        We extend the previous problem to a Stackelberg formulation,
+        where Lake Ontario acts as the leader and Ottawa
+        as the follower. Ontario optimizes its release trajectory
+        while anticipating Ottawa's optimal response.
       </p>
 
       <div class="display-equation">
@@ -504,346 +507,243 @@
         \min_{\mathbf{u}^{\mathrm{LO}}}\quad
         &J_{\mathrm{LO}}
         (\mathbf{u}^{\mathrm{LO}},
-         \mathbf{u}^{\mathrm{OR}\star};\theta)
+        \mathbf{u}^{\mathrm{OR}\star};\theta)
         \\
         \text{s.t.}\quad
         &\mathbf{g}_{\mathrm{LO}}
         (\mathbf{u}^{\mathrm{LO}},
-         \mathbf{u}^{\mathrm{OR}\star})
-        \leq 0.
-        \end{aligned}
-        ` (dict "displayMode" true) }}
-      </div>
-
-      <p>
-        The follower response is obtained by solving
-      </p>
-
-      <div class="display-equation">
-        {{ transform.ToMath `
-        \begin{aligned}
-        \min_{\mathbf{u}^{\mathrm{OR}}}\quad
-        &J_{\mathrm{OR}}(\mathbf{u}^{\mathrm{OR}})
+        \mathbf{u}^{\mathrm{OR}\star})
+        \leq 0,
         \\
-        \text{s.t.}\quad
+        &\mathbf{u}^{\mathrm{OR}\star}
+        =
+        \operatorname*{argmin}_{\mathbf{u}^{\mathrm{OR}}}
+        J_{\mathrm{OR}}(\mathbf{u}^{\mathrm{OR}}),
+        \\
         &\mathbf{g}_{\mathrm{OR}}
-        (\mathbf{u}^{\mathrm{OR}};
-         \mathbf{u}^{\mathrm{LO}})
+        (\mathbf{u}^{\mathrm{OR}\star};
+        \mathbf{u}^{\mathrm{LO}})
         \leq 0.
         \end{aligned}
         ` (dict "displayMode" true) }}
       </div>
-
+          
       <p>
-        Ontario retains the value-augmented objective.
-        Ottawa minimizes deviations from its storage
-        and release targets.
-        The two problems are coupled through the
-        downstream flow constraints at Lake St. Louis.
+        The two systems are coupled through their
+        combined contribution to the downstream flow
+        at Lake St. Louis:
       </p>
 
+      <div class="display-equation">
+        {{ transform.ToMath `
+        Q_k^{\mathrm{PC}}
+        =
+        Q_k^{\mathrm{LO}}
+        +0.45Q_{k-1}^{\mathrm{OR}}
+        +b_k.
+        ` (dict "displayMode" true) }}
+      </div>
 
-      <!-- COUPLED CONSTRAINTS TOGGLE -->
+      <p>
+        Ontario's releases determine the downstream
+        capacity available to Ottawa. In turn, Ottawa's
+        releases affect Ontario's downstream costs
+        and operational constraints.
+      </p>
 
-      <details class="va-details">
-
-        <summary>Coupled constraints and downstream capacity</summary>
-
-        <div class="va-details-content">
-
-          <p>
-            Ontario’s release commitments must be
-            nonnegative, satisfy their bounds and remain
-            consistent with the Plan 2014 operating limits.
-          </p>
-
-          <p>
-            Ottawa’s constraints include reservoir
-            storage bounds, release bounds and
-            the available downstream capacity:
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            Q_t^{\mathrm{LO}}
-            +0.45Q_{t-1}^{\mathrm{OR}}
-            +b_t
-            \leq
-            C_t(\mathbf{u}^{\mathrm{LO}}).
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            The capacity is recomputed from the candidate
-            Ontario trajectory and the Pointe-Claire
-            flood limit. The first Ottawa arrival is
-            determined by water already in transit.
-          </p>
-
-          <p>
-            Consequently, SLON depends on Ottawa’s
-            optimal response rather than remaining
-            fixed during the leader’s optimization.
-          </p>
-
-        </div>
-
-      </details>
-
-
-      <!-- FOLLOWER QP AND KKT TOGGLE -->
-
-      <details class="va-details">
-
-        <summary>Follower quadratic program and KKT conditions</summary>
-
-        <div class="va-details-content">
-
-          <p>
-            Eliminating Ottawa’s linear storage dynamics
-            yields a quadratic program in the normalized
-            release trajectory {{ transform.ToMath `\mathbf{z}` }}:
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            \begin{aligned}
-            \min_{\mathbf{z}}\quad
-            &\frac12\mathbf{z}^\top H\mathbf{z}
-            +\mathbf{q}^\top\mathbf{z}
-            \\
-            \text{s.t.}\quad
-            &A\mathbf{z}
-            \leq\mathbf{b}(\mathbf{u}^{\mathrm{LO}}).
-            \end{aligned}
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            The corresponding KKT conditions are
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            \begin{aligned}
-            H\mathbf{z}^{\star}
-            +\mathbf{q}+A^\top\lambda&=0,
-            \\
-            A\mathbf{z}^{\star}-\mathbf{b}&\leq0,
-            \\
-            \lambda&\geq0,
-            \\
-            \lambda_i
-            (A\mathbf{z}^{\star}-\mathbf{b})_i&=0.
-            \end{aligned}
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            Collecting the primal variables and active
-            multipliers into
-            {{ transform.ToMath `\mathbf{y}` }},
-            we write the active KKT system as
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            F(\mathbf{y},\mathbf{u}^{\mathrm{LO}})=0.
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            For a regular, locally fixed active set,
-            the implicit function theorem gives
-          </p>
-
-          <div class="display-equation">
-            {{ transform.ToMath `
-            \begin{aligned}
-            \frac{d\mathbf{y}^{\star}}
-            {d\mathbf{u}^{\mathrm{LO}}}
-            &=-K^{-1}G,
-            \\
-            K&=\frac{\partial F}{\partial\mathbf{y}},
-            \qquad
-            G=\frac{\partial F}
-            {\partial\mathbf{u}^{\mathrm{LO}}}.
-            \end{aligned}
-            ` (dict "displayMode" true) }}
-          </div>
-
-          <p>
-            This gives the sensitivity of Ottawa’s optimal
-            release trajectory to Ontario’s decisions.
-            Numerical derivatives are used when this
-            sensitivity cannot be certified.
-          </p>
-
-        </div>
-
-      </details>
-
-
-      <p style="margin-top:1.25rem">
-        The leader minimizes its objective by accounting
-        for both the direct effect of its releases and
-        the indirect effect through Ottawa’s response:
+      <p>
+        We define the Lagrangians associated with
+        the leader and follower optimization problems:
       </p>
 
       <div class="display-equation">
         {{ transform.ToMath `
         \begin{aligned}
-        \frac{dJ_{\mathrm{LO}}}
+        \mathcal{L}_{\mathrm{LO}}
+        &=J_{\mathrm{LO}}
+        +\boldsymbol{\lambda}_{\mathrm{LO}}^\top
+        \mathbf{g}_{\mathrm{LO}},\\
+        \mathcal{L}_{\mathrm{OR}}
+        &=J_{\mathrm{OR}}
+        +\boldsymbol{\lambda}_{\mathrm{OR}}^\top
+        \mathbf{g}_{\mathrm{OR}}.
+        \end{aligned}
+        ` (dict "displayMode" true) }}
+      </div>
+
+      <p>
+        Implicit differentiation of Ottawa's KKT conditions
+        gives the sensitivity of its optimal release trajectory
+        to Ontario's decisions. The leader's total derivative
+        therefore becomes:
+      </p>
+
+      <div class="display-equation">
+        {{ transform.ToMath `
+        \frac{d\mathcal{L}_{\mathrm{LO}}}
         {d\mathbf{u}^{\mathrm{LO}}}
-        &=
-        \frac{\partial J_{\mathrm{LO}}}
+        =
+        \underbrace{
+        \frac{\partial\mathcal{L}_{\mathrm{LO}}}
         {\partial\mathbf{u}^{\mathrm{LO}}}
-        \\
-        &\quad+
-        \frac{\partial J_{\mathrm{LO}}}
+        }_{\text{Direct effect}}
+        +
+        \underbrace{
+        \frac{\partial\mathcal{L}_{\mathrm{LO}}}
         {\partial\mathbf{u}^{\mathrm{OR}}}
         \frac{d\mathbf{u}^{\mathrm{OR}\star}}
-        {d\mathbf{u}^{\mathrm{LO}}}.
-        \end{aligned}
+        {d\mathbf{u}^{\mathrm{LO}}}
+        }_{\text{Indirect effect}}.
         ` (dict "displayMode" true) }}
       </div>
 
       <p>
-        The outer SLSQP solver uses these sensitivities
-        to improve Ontario’s trajectory, solving Ottawa’s
-        quadratic program at each candidate evaluation.
+        Ottawa's optimization is formulated directly as a
+        quadratic program (QP), while Ontario's nonlinear
+        optimization is solved through successive quadratic
+        programming subproblems (SQP).
       </p>
 
     </div>
 
 
-    <!-- ALGORITHM -->
+<!-- ALGORITHM -->
 
-    <div class="va-topic" id="va-mpc-algorithm">
+<div class="va-topic" id="va-mpc-algorithm">
 
-      <div class="va-algorithm">
+  <div class="va-algorithm">
 
-        <div class="va-algorithm-heading">
+    <div class="va-algorithm-heading">
+      <strong style="color:var(--water)">
+        Algorithm 1
+      </strong>
+      &nbsp; (VA-MPC / BVA-MPC)
+    </div>
 
-          <strong style="color:var(--water)">
-            Algorithm 1
-          </strong>
+    <div class="va-algorithm-body">
 
-          &nbsp; (VA-MPC / BVA-MPC)
-
-        </div>
-
-        <div class="va-algorithm-body">
-
-          <p>
-            <strong>Input:</strong>
-            Initial state
-            {{ transform.ToMath `\mathbf{x}_1` }},
-            horizon {{ transform.ToMath `T` }},
-            stage costs {{ transform.ToMath `c_t` }},
-            terminal cost parameters
-            {{ transform.ToMath `\theta` }},
-            controller type.
-          </p>
-
-          <p>
-            <strong>Output:</strong>
-            State and release trajectories.
-          </p>
-
-          <ol>
-
-            <li>
-              Initialize terminal cost estimator
-              from historical transitions.
-            </li>
-
-            <li>
-              <strong>for</strong> each decision epoch
-              {{ transform.ToMath `k` }}
-              <strong>do</strong>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                Observe
-                {{ transform.ToMath `\mathbf{x}_k` }}
-                and obtain forecasts.
-              </div>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                Estimate
-                {{ transform.ToMath `\theta` }}
-                using LSTD.
-              </div>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                <strong>if</strong> VA-MPC
-                <strong>then</strong>
-                solve the constrained trajectory
-                optimization using SLSQP.
-              </div>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                <strong>else</strong>
-                solve the bilevel problem using SLSQP
-                and Ottawa’s optimal response.
-              </div>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                <strong>end if</strong>
-              </div>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                Execute the first control(s) of the
-                accepted trajectory.
-              </div>
-            </li>
-
-            <li>
-              <div class="va-indent">
-                Observe the realized transition and
-                update the LSTD statistics.
-              </div>
-            </li>
-
-            <li>
-              <strong>end for</strong>
-            </li>
-
-            <li>
-              <strong>return</strong>
-              realized trajectories and costs.
-            </li>
-
-          </ol>
-
-        </div>
-
-      </div>
-
-      <p class="math-source">
-        Setting {{ transform.ToMath `\lambda_V=0` }}
-        removes terminal value augmentation.
-        Both methods use local constrained optimization.
+      <p>
+        <strong>Input:</strong>
+        Initial state {{ transform.ToMath `\mathbf{x}_1` }},
+        prediction horizon {{ transform.ToMath `N` }},
+        stage costs and controller type.
       </p>
+
+      <p>
+        <strong>Output:</strong>
+        State and release trajectories.
+      </p>
+
+      <ol>
+
+        <li>
+          Initialize {{ transform.ToMath `\theta` }}
+          using LSTD on historical Plan 2014 transitions.
+        </li>
+
+        <li>
+          <strong>for</strong> each quarter-month
+          {{ transform.ToMath `t` }}
+          <strong>do</strong>
+        </li>
+
+        <li>
+          <div class="va-indent">
+            Observe {{ transform.ToMath `\mathbf{x}_t` }}
+            and obtain forecasts. SLON is forecast directly in VA-MPC
+            and computed through Ottawa's optimal response in BVA-MPC.
+          </div>
+
+        </li>
+
+        <li>
+          <div class="va-indent">
+            <strong>if</strong> VA-MPC
+            <strong>then</strong>
+            optimize Ontario's release trajectory using SLSQP.
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent">
+            <strong>else</strong> BVA-MPC
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent" style="margin-left:2rem">
+            For each candidate Ontario trajectory,
+            solve Ottawa's QP.
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent" style="margin-left:2rem">
+            Compute the coupled objective and constraints,
+            and their total derivatives through Ottawa's response.
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent" style="margin-left:2rem">
+            Optimize Ontario's trajectory using SLSQP.
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent">
+            <strong>end if</strong>
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent">
+            Execute the first control(s)
+            {{ transform.ToMath `u_0^\star` }}.
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent">
+            Observe the realized cost
+            {{ transform.ToMath `c_t` }}
+            and next state
+            {{ transform.ToMath `\mathbf{x}_{t+1}` }}.
+          </div>
+        </li>
+
+        <li>
+          <div class="va-indent">
+            Update {{ transform.ToMath `\theta` }} using LSTD
+            and shift the prediction horizon forward.
+          </div>
+        </li>
+
+        <li>
+          <strong>end for</strong>
+        </li>
+
+        <li>
+          <strong>return</strong> realized trajectories and costs.
+        </li>
+
+      </ol>
 
     </div>
 
   </div>
 
-  {{ partial "next-section.html"
-     (dict "id" "flood-limits"
-           "label" "Physical limits and flood targets") }}
+  <p class="math-source">
+    Setting {{ transform.ToMath `\lambda_V=0` }}
+    removes terminal value augmentation.
+  </p>
+
+</div>
+
+</div>
+
+{{ partial "next-section.html"
+   (dict "id" "ppo"
+         "label" "Proximal policy optimization (PPO)") }}
 
 </section>
