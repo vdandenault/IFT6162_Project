@@ -100,6 +100,7 @@ downstream_flow:
     - ['0.45', 'Environment Canada estimates that about 45% of Ottawa River flow reaches Lake St. Louis through the Sainte-Anne and Vaudreuil channels. We apply this share to the modeled outlet.']
     - ['I_t^{\text{archive}}', 'The mean flow into Lake St. Louis during this quarter-month (m³/s), as recorded in the simulator archive. It includes Ottawa and all other inflows except Lake Ontario. Every policy uses the same value.']
     - ['b_t', 'Estimated inflow from the smaller tributaries (m³/s). The Châteauguay and Saint-Louis rivers supplied about 4.1% and 4.3% of the listed tributary flow in two historical water budgets, about 0.4% of all lake inflow. We use 4.5% of the simulator’s non-Ontario series as a rough estimate for each quarter-month.']
+    - ['\widehat b_{k\mid t}', 'Forecast inflow from smaller tributaries (m³/s). To plan *k* quarter-months ahead, both MPCs use 4.5% of the simulator’s non-Ontario inflow forecast available at decision *t*. When we replay that quarter-month, we use 4.5% of its recorded non-Ontario inflow.']
 
 pointe_claire_stage:
   code:
@@ -131,7 +132,7 @@ lake_cost:
     - ['c_k^{\mathrm{LO}}', 'Penalty for one predicted quarter-month, in objective points. Lake Ontario adds this stage cost for every release in the plan, starting at k = 0.']
     - ['[z]_+', 'Positive part, max(0, z). Only the amount beyond a threshold incurs a penalty.']
     - ['h_k^{\mathrm{LO}},\ h_{k+1}^{\mathrm{LO}}', 'Starting and ending Lake Ontario levels (m). We use 75.50 m, the [Board’s general flood stage](https://www.ijc.org/en/loslrb/lake-ontario-water-levels-declining-board-adjusts-outflow-strategy) for Lake Ontario, as our year-round threshold. An end level above it incurs the high-water penalty. Below 74.00 m, the squared shortfall has weight 0.25.']
-    - ['h_k^{\mathrm{PC}}', 'Pointe-Claire level on Lake St. Louis (m). Planning uses the forecast level. A simulated policy is scored on the level after execution. For real operations, we use the gauge reading.']
+    - ['h_k^{\mathrm{PC}}', 'Pointe-Claire level on Lake St. Louis (m). Both MPCs predict it from the [three flows entering Lake St. Louis](#confluence). A simulated policy is scored on the level after execution. For real operations, we use the gauge reading.']
     - ['F(h_k^{\mathrm{LO}})', 'Pointe-Claire target for the starting Lake Ontario level (m), given by the [five Plan 2014 target ranges](#pointe-claire-target).']
     - ['Q_k^{\mathrm{LO}}-Q_{k-1}^{\mathrm{LO}}', 'Change from the previous dam release (m³/s). Divide by 1,000 m³/s and square the result, then apply the weight 0.01. The clearest way to read 0.01 is as a trade-off. For one quarter-month, the objective gives the same 0.01 points to a 1,000 m³/s release change, a 10 cm high-water overshoot, or a 20 cm low-water shortfall.']
 
@@ -161,14 +162,13 @@ ottawa_cost:
   id: ottawa-river-cost-function
   latex: |-
     \begin{aligned}
-      c_k^{\mathrm{OR}} &= \left(\frac{\tilde{S}_{k+1}}{10^9\,\mathrm{m}^3}\right)^2 + v_k^2 + 0.2\left(\frac{Q_k^{\mathrm{OR}}-Q_{k-1}^{\mathrm{OR}}}{1{,}000\ \mathrm{m^3/s}}\right)^2,\\[3pt]
+      c_k^{\mathrm{OR}} &=
+      \underbrace{\left(\frac{\tilde{S}_{k+1}}{10^9\,\mathrm{m}^3}\right)^2}_{\substack{\text{Storage above or below}\\\text{seasonal target}}}
+      + \underbrace{v_k^2}_{\substack{\text{Release above or below}\\\text{monthly Carillon target}}}
+      + \underbrace{0.2\left(\frac{Q_k^{\mathrm{OR}}-Q_{k-1}^{\mathrm{OR}}}{1{,}000\ \mathrm{m^3/s}}\right)^2}_{\text{Change from previous release}},\\[6pt]
       \text{where}\quad v_k &= \frac{Q_k^{\mathrm{OR}}-\bar Q_{m(k)}^{\mathrm{Carillon}}}{1{,}000\ \mathrm{m^3/s}},\\[3pt]
       \text{and}\quad \tilde{S}_{k+1} &= S_{k+1}-S_{k+1}^{\mathrm{target}}.
     \end{aligned}
-  terms:
-    - ['\bigl(\tilde{S}_{k+1}/(10^9\,\mathrm{m}^3)\bigr)^2', 'penalizes ending the quarter-month above or below the storage target.']
-    - ['v_k^2', 'penalizes how far Ottawa’s release is from its target.']
-    - ['Q_k^{\mathrm{OR}}-Q_{k-1}^{\mathrm{OR}}', 'penalizes the change from the previous release, scaled by 1,000 m³/s and weighted by 0.2.']
   symbols:
     - ['c_k^{\mathrm{OR}}', 'Stage cost for the Ottawa River operator in one predicted quarter-month, in objective points.']
     - ['\tilde{S}_{k+1}', 'Signed storage error after the release at step k (m³). It is positive above target and negative below.']
@@ -177,6 +177,7 @@ ottawa_cost:
     - ['\bar Q_{m(k)}^{\mathrm{Carillon}}', 'Release target in m³/s. We average the Carillon measurements for this calendar month across earlier years.']
     - ['v_k', 'Signed difference between the planned release and its monthly target, in units of 1,000 m³/s.']
     - ['Q_k^{\mathrm{OR}}', 'Total release leaving the Ottawa reservoir at step k (m³/s).']
+  example: 'Ending the quarter-month 1 billion m³ away from the storage target adds 1 point. Releasing 1,000 m³/s above or below the monthly target also adds 1 point. Changing the release by 1,000 m³/s from the previous quarter-month adds 0.2 points.'
 
 ottawa_terminal_cost:
   code:
@@ -362,7 +363,6 @@ forecast_mpc:
     - ['\vec{X},\ \vec{x}_k', 'The state trajectory starts with the lake level and previous release observed at decision t. It then gives the predicted state at each step through N.']
     - ['\vec{Q}^{\mathrm{LO}}', 'Candidate schedule of N Lake Ontario dam releases (m³/s), one for each planning step.']
     - ['\vec{a},\ a_k', 'Forecast Ottawa contribution to Lake St. Louis over the horizon and at step k (m³/s). It already includes the 45% share. Both MPCs add it to the planned Lake Ontario release and the background inflow forecast for that step.']
-    - ['\widehat b_{k|t}', 'Background inflow at step k as forecast at decision t (m³/s). Both MPCs use 4.5% of the simulator’s non-Ontario forecast issued for that step. The [executed flow](#confluence) uses 4.5% of the recorded inflow for that quarter-month.']
     - ['f_k', 'Simulator update for step k. It returns the next state vector using the supply forecast available at decision date t.']
     - ['\mathcal A_t', 'Candidate schedules that pass the operating and response checks at this decision.']
 
@@ -383,7 +383,9 @@ ppo_objective:
   id: ppo-training-objective
   code:
     - [View code, src/reservoir_control/controllers/ppo/agent.py#L108-L150]
-    - [Parameters, src/reservoir_control/controllers/ppo/agent.py#L12-L26]
+    - [Parameters, src/reservoir_control/experiments/coupled_runs.py#L14-L29]
+    - [Network architecture, src/reservoir_control/controllers/ppo/networks.py#L32-L61]
+    - [Training budget, final_plots/physical_limits_manifest.json#L72-L79]
     - [Reward, src/reservoir_control/experiments/final_coupled_env.py#L188-L212]
     - [Failure penalty, configs/coupled.json#L51]
   latex: >-
