@@ -1408,6 +1408,34 @@ h1 {
     gap: .35rem .6rem;
   }
 }
+
+.ppo-networks {
+  margin: 1rem 0 1.5rem;
+  max-width: 48rem;
+}
+
+.ppo-networks figcaption {
+  padding: 0.65rem 1rem;
+  background: var(--deep);
+  color: var(--paper);
+  text-align: center;
+}
+
+.ppo-branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.ppo-branches > div {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.8rem 1rem;
+  background: var(--ice);
+  text-align: center;
+}
 .replay {
   padding-block: clamp(3rem, 6vw, 6rem);
   background: var(--panel);
