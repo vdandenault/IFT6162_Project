@@ -117,7 +117,7 @@
     <hgroup>
       <h3 class="mpc-method-title"
           id="title-value-augmented-mpc">
-        MPC with value approximation (VA-MPC)
+        VA-MPC and BVA-MPC
       </h3>
 
       <p>
@@ -182,7 +182,7 @@
 
     <div class="va-topic" id="va-mpc-formulation">
 
-      <h4>Release optimization</h4>
+      <h4>Value-augmented MPC (VA-MPC)</h4>
 
     <p>
       The control {{ transform.ToMath `\mathbf{u}=(u_0,\ldots,u_{N-1})` }}
@@ -478,21 +478,13 @@
     </details>
 
 
-  </div>
-  {{ partial "next-section.html" (dict "id" "bva-mpc-formulation" "label" "Stackelberg MPC with value approximation") }}
-</section>
+      </div>
 
-<section class="spotlight method value-augmented-method"
-         id="bva-mpc-formulation"
-         tabindex="-1"
-         aria-labelledby="title-bva-mpc-formulation">
-  <div class="content">
-    <hgroup>
-      <h3 class="mpc-method-title" id="title-bva-mpc-formulation">Stackelberg MPC with value approximation (BVA-MPC)</h3>
-      <p>Including Ottawa’s response in the value-augmented plan</p>
-    </hgroup>
+    <!-- BILEVEL MPC -->
 
-    <div class="va-topic">
+    <div class="va-topic" id="bva-mpc-formulation">
+
+      <h4>Bilevel value-augmented MPC (BVA-MPC)</h4>
 
       <p>
         We extend the previous problem to a Stackelberg formulation,
