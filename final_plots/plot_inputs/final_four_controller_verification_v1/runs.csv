@@ -1,6 +1,6 @@
 year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,downstream_exposure_m_periods
 2001,rule_curve,-1,completed,48,0.012921258592397619,0.0,0.0
-2001,external_mpc,-1,completed,48,0.010635258592398262,0.0,0.0
+2001,forecast_mpc,-1,completed,48,0.010635258592398262,0.0,0.0
 2001,stackelberg_mpc,-1,completed,48,0.010635258592398262,0.0,0.0
 2001,ppo,123,completed,48,0.02764699181439851,0.0,0.0
 2001,ppo,124,completed,48,0.01991260444889576,0.0,0.0
@@ -8,7 +8,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2001,ppo,126,completed,48,0.02764699181439851,0.0,0.0
 2001,ppo,127,completed,48,0.028212177324098493,0.0,0.0
 2002,rule_curve,-1,completed,48,0.018192065576099748,0.0,0.0
-2002,external_mpc,-1,completed,48,0.018192065576099748,0.0,0.0
+2002,forecast_mpc,-1,completed,48,0.018192065576099748,0.0,0.0
 2002,stackelberg_mpc,-1,completed,48,0.018192065576099748,0.0,0.0
 2002,ppo,123,completed,48,0.04042236894010215,0.0,0.0
 2002,ppo,124,completed,48,0.04053255468160249,0.0,0.0
@@ -16,7 +16,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2002,ppo,126,completed,48,0.03503021156010367,0.0,0.0
 2002,ppo,127,completed,48,0.035648238024103815,0.0,0.0
 2003,rule_curve,-1,completed,48,0.026557492390399767,0.0,0.0
-2003,external_mpc,-1,completed,48,0.012497524816900364,0.0,0.0
+2003,forecast_mpc,-1,completed,48,0.012497524816900364,0.0,0.0
 2003,stackelberg_mpc,-1,completed,48,0.012497524816900364,0.0,0.0
 2003,ppo,123,completed,48,0.014984687212899762,0.0,0.0
 2003,ppo,124,completed,48,0.027771349128899715,0.0,0.0
@@ -24,7 +24,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2003,ppo,126,completed,48,0.014984687212899762,0.0,0.0
 2003,ppo,127,completed,48,0.014984687212899762,0.0,0.0
 2004,rule_curve,-1,completed,48,0.03868228373290004,0.0,0.0
-2004,external_mpc,-1,completed,48,0.02588922518409985,0.0,0.0
+2004,forecast_mpc,-1,completed,48,0.02588922518409985,0.0,0.0
 2004,stackelberg_mpc,-1,completed,48,0.02588922518409985,0.0,0.0
 2004,ppo,123,completed,48,0.047307496582400944,0.0,0.0
 2004,ppo,124,completed,48,0.047307496582400944,0.0,0.0
@@ -32,7 +32,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2004,ppo,126,completed,48,0.047307496582400944,0.0,0.0
 2004,ppo,127,completed,48,0.047307496582400944,0.0,0.0
 2005,rule_curve,-1,completed,48,0.07642934632250009,0.0,0.0
-2005,external_mpc,-1,completed,48,0.06056447667240017,0.0,0.0
+2005,forecast_mpc,-1,completed,48,0.06056447667240017,0.0,0.0
 2005,stackelberg_mpc,-1,completed,48,0.06056447667240017,0.0,0.0
 2005,ppo,123,completed,48,0.0830869165055968,0.0,0.0
 2005,ppo,124,completed,48,0.0830869165055968,0.0,0.0
@@ -40,7 +40,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2005,ppo,126,completed,48,0.08589687310439768,0.0,0.0
 2005,ppo,127,completed,48,0.0830869165055968,0.0,0.0
 2006,rule_curve,-1,completed,48,0.030709942963600124,0.0,0.0
-2006,external_mpc,-1,completed,48,0.0221154125183998,0.0,0.0
+2006,forecast_mpc,-1,completed,48,0.0221154125183998,0.0,0.0
 2006,stackelberg_mpc,-1,completed,48,0.0221154125183998,0.0,0.0
 2006,ppo,123,completed,48,0.040763824812900744,0.0,0.0
 2006,ppo,124,completed,48,0.040763824812900744,0.0,0.0
@@ -48,7 +48,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2006,ppo,126,completed,48,0.040763824812900744,0.0,0.0
 2006,ppo,127,completed,48,0.040763824812900744,0.0,0.0
 2007,rule_curve,-1,completed,48,0.06267241776039784,0.0,0.0
-2007,external_mpc,-1,completed,48,0.0550102553920971,0.0,0.0
+2007,forecast_mpc,-1,completed,48,0.0550102553920971,0.0,0.0
 2007,stackelberg_mpc,-1,completed,48,0.0550102553920971,0.0,0.0
 2007,ppo,123,completed,48,0.09525345332639625,0.0,0.0
 2007,ppo,124,completed,48,0.0991854350624953,0.0,0.0
@@ -56,7 +56,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2007,ppo,126,completed,48,0.09890428899999508,0.0,0.0
 2007,ppo,127,completed,48,0.09525345332639625,0.0,0.0
 2008,rule_curve,-1,completed,48,0.01803913089439912,0.0,0.0
-2008,external_mpc,-1,completed,48,0.01792375157759883,0.0,0.0
+2008,forecast_mpc,-1,completed,48,0.01792375157759883,0.0,0.0
 2008,stackelberg_mpc,-1,completed,48,0.01792375157759883,0.0,0.0
 2008,ppo,123,completed,48,0.03983885984159521,0.0,0.0
 2008,ppo,124,completed,48,0.03983885984159521,0.0,0.0
@@ -64,7 +64,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2008,ppo,126,completed,48,0.04149964999839565,0.0,0.0
 2008,ppo,127,completed,48,0.03736314968999539,0.0,0.0
 2009,rule_curve,-1,completed,48,0.046860287144092516,0.0,0.0
-2009,external_mpc,-1,completed,48,0.04047834440039147,0.0,0.0
+2009,forecast_mpc,-1,completed,48,0.04047834440039147,0.0,0.0
 2009,stackelberg_mpc,-1,completed,48,0.04047834440039147,0.0,0.0
 2009,ppo,123,completed,48,0.07651798060959097,0.0,0.0
 2009,ppo,124,completed,48,0.07440793920999178,0.0,0.0
@@ -72,7 +72,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2009,ppo,126,completed,48,0.07440793920999178,0.0,0.0
 2009,ppo,127,completed,48,0.07642798060959309,0.0,0.0
 2010,rule_curve,-1,completed,48,0.01771988692089805,0.0,0.0
-2010,external_mpc,-1,completed,48,0.01692054240999772,0.0,0.0
+2010,forecast_mpc,-1,completed,48,0.01692054240999772,0.0,0.0
 2010,stackelberg_mpc,-1,completed,48,0.01692054240999772,0.0,0.0
 2010,ppo,123,completed,48,0.03150004361689101,0.0,0.0
 2010,ppo,124,completed,48,0.04425463579039632,0.0,0.0
@@ -80,7 +80,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2010,ppo,126,completed,48,0.03150004361689101,0.0,0.0
 2010,ppo,127,completed,48,0.027476724636090463,0.0,0.0
 2011,rule_curve,-1,completed,48,0.034965495800860155,0.07099700000031817,0.0
-2011,external_mpc,-1,completed,48,0.032212689254747615,0.07277100000032988,0.0
+2011,forecast_mpc,-1,completed,48,0.032212689254747615,0.07277100000032988,0.0
 2011,stackelberg_mpc,-1,completed,48,0.032212689254747615,0.07277100000032988,0.0
 2011,ppo,123,completed,48,0.042215384476315634,0.0,0.0
 2011,ppo,124,completed,48,0.042215384476315634,0.0,0.0
@@ -88,7 +88,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2011,ppo,126,completed,48,0.042215384476315634,0.0,0.0
 2011,ppo,127,completed,48,0.042215384476315634,0.0,0.0
 2012,rule_curve,-1,completed,48,0.09320100311208288,0.0,0.0
-2012,external_mpc,-1,completed,48,0.0871964044163871,0.0,0.0
+2012,forecast_mpc,-1,completed,48,0.0871964044163871,0.0,0.0
 2012,stackelberg_mpc,-1,completed,48,0.0871964044163871,0.0,0.0
 2012,ppo,123,completed,48,0.12887405095607998,0.0,0.0
 2012,ppo,124,completed,48,0.11955050076408351,0.0,0.0
@@ -96,7 +96,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2012,ppo,126,completed,48,0.12887405095607998,0.0,0.0
 2012,ppo,127,completed,48,0.12958268232808093,0.0,0.0
 2013,rule_curve,-1,completed,48,0.02191038819240219,0.0,0.0
-2013,external_mpc,-1,completed,48,0.016504691776401587,0.0,0.0
+2013,forecast_mpc,-1,completed,48,0.016504691776401587,0.0,0.0
 2013,stackelberg_mpc,-1,completed,48,0.016504691776401587,0.0,0.0
 2013,ppo,123,completed,48,0.04772733656039884,0.0,0.0
 2013,ppo,124,completed,48,0.03990331488999873,0.0,0.0
@@ -104,7 +104,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2013,ppo,126,completed,48,0.01728460556489809,0.0,0.0
 2013,ppo,127,completed,48,0.017624622233597814,0.0,0.0
 2014,rule_curve,-1,completed,48,0.020586429222397864,0.0,0.0
-2014,external_mpc,-1,completed,48,0.016486005826417353,0.0,0.0
+2014,forecast_mpc,-1,completed,48,0.016486005826417353,0.0,0.0
 2014,stackelberg_mpc,-1,completed,48,0.016486005826417353,0.0,0.0
 2014,ppo,123,completed,48,0.033002196648896906,0.0,0.0
 2014,ppo,124,completed,48,0.033002196648896906,0.0,0.0
@@ -112,7 +112,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2014,ppo,126,completed,48,0.04080543092639641,0.0,0.0
 2014,ppo,127,completed,48,0.033002196648896906,0.0,0.0
 2015,rule_curve,-1,completed,48,0.02846978675289988,0.0,0.0
-2015,external_mpc,-1,completed,48,0.02178356081959961,0.0,0.0
+2015,forecast_mpc,-1,completed,48,0.02178356081959961,0.0,0.0
 2015,stackelberg_mpc,-1,completed,48,0.02178356081959961,0.0,0.0
 2015,ppo,123,completed,48,0.03465673452249517,0.0,0.0
 2015,ppo,124,completed,48,0.04085763255689522,0.0,0.0
@@ -120,7 +120,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2015,ppo,126,completed,48,0.03465673452249517,0.0,0.0
 2015,ppo,127,completed,48,0.03465673452249517,0.0,0.0
 2016,rule_curve,-1,completed,48,0.05386303086239345,0.0,0.0
-2016,external_mpc,-1,completed,48,0.046841616782391564,0.0,0.0
+2016,forecast_mpc,-1,completed,48,0.046841616782391564,0.0,0.0
 2016,stackelberg_mpc,-1,completed,48,0.046841616782391564,0.0,0.0
 2016,ppo,123,completed,48,0.08304735268089147,0.0,0.0
 2016,ppo,124,completed,48,0.08304542349159129,0.0,0.0
@@ -128,7 +128,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2016,ppo,126,completed,48,0.08475429332639246,0.0,0.0
 2016,ppo,127,completed,48,0.08304542349159129,0.0,0.0
 2018,rule_curve,-1,completed,48,0.11404924322324851,0.23612800000051948,0.0
-2018,external_mpc,-1,completed,48,0.11314277372286836,0.411804000000771,0.0
+2018,forecast_mpc,-1,completed,48,0.11314277372286836,0.411804000000771,0.0
 2018,stackelberg_mpc,-1,completed,48,0.11314277372286836,0.411804000000771,0.0
 2018,ppo,123,completed,48,0.11404924322324851,0.23612800000051948,0.0
 2018,ppo,124,completed,48,0.11404924322324851,0.23612800000051948,0.0
@@ -136,7 +136,7 @@ year,arm,seed,status,executed_periods,full_cost,upstream_exposure_m_periods,down
 2018,ppo,126,completed,48,0.11404924322324851,0.23612800000051948,0.0
 2018,ppo,127,completed,48,0.11404924322324851,0.23612800000051948,0.0
 2020,rule_curve,-1,completed,48,7.609874725550909,14.352053000003778,0.0
-2020,external_mpc,-1,completed,48,7.630978255150578,14.517161000003796,0.0
+2020,forecast_mpc,-1,completed,48,7.630978255150578,14.517161000003796,0.0
 2020,stackelberg_mpc,-1,completed,48,7.630978255150578,14.517161000003796,0.0
 2020,ppo,123,completed,48,7.609874725550908,14.352053000003778,0.0
 2020,ppo,124,completed,48,7.609874725550908,14.352053000003778,0.0

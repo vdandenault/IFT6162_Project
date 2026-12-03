@@ -7,7 +7,6 @@ from gymnasium.spaces import Box
 
 from reservoir_control.experiments.coupled_forecast import native_step
 from reservoir_control.experiments.coupled_transition import advance_ontario, score_ontario
-from reservoir_control.study_config import validate_follower_config
 from reservoir_control.systems.loslr.native import native_reference
 from reservoir_control.systems.loslr.operator import AdjustFlow
 from reservoir_control.systems.loslr.physics import FLOW_SCALE
@@ -18,6 +17,7 @@ from reservoir_control.systems.ottawa.hard_follower import (
     solve_hard_follower,
 )
 from reservoir_control.systems.ottawa.routing import TransitState
+from reservoir_control.utils import validate_follower_config
 
 LOOKAHEAD = 5
 PERIODS = 12

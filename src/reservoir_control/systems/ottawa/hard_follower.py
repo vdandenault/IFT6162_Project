@@ -4,7 +4,7 @@ from time import perf_counter
 import numpy as np
 from scipy.optimize import linprog
 
-from reservoir_control.controllers.mpc.convex_response import solve_response
+from reservoir_control.systems.ottawa.response_solver import solve_response
 
 
 class InvalidFollowerInput(ValueError):

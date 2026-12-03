@@ -9,24 +9,28 @@ from pathlib import Path
 import torch
 
 import reservoir_control.systems.ottawa.forecasts as forecasts
-from reservoir_control.controllers.ppo.agent import PPOAgent
-from reservoir_control.evaluation.provenance import digest, json_value
-from reservoir_control.experiments.coupled_cases import annual_cases, stress_cases
-from reservoir_control.experiments.coupled_planning import (
+from reservoir_control.controllers.mpc.forecast_and_stackelberg import (
     MPC_ARMS,
     MPC_FIRST_RELEASE_OFFSETS,
     OFFSETS,
     WIDER_OFFSETS,
 )
+from reservoir_control.controllers.ppo.agent import PPOAgent
+from reservoir_control.experiments.coupled_cases import annual_cases, stress_cases
 from reservoir_control.experiments.coupled_runs import ARMS, PPO, evaluate, train
 from reservoir_control.experiments.final_coupled_env import HardCoupledEnv
-from reservoir_control.study_config import COUPLED_CONFIG as CONFIG
-from reservoir_control.study_config import load_follower_config, load_settings
 from reservoir_control.systems.loslr.coupled import load_protocol, start_states
 from reservoir_control.systems.loslr.data import load_inputs
 from reservoir_control.systems.loslr.model import OntarioModel
 from reservoir_control.systems.loslr.native import NativeReference
 from reservoir_control.systems.ottawa.carillon import monthly_record
+from reservoir_control.utils import COUPLED_CONFIG as CONFIG
+from reservoir_control.utils import (
+    digest,
+    json_value,
+    load_follower_config,
+    load_settings,
+)
 
 LOG = logging.getLogger(__name__)
 
@@ -48,7 +52,9 @@ def main():
         help="Local copy of the Board's monthly Carillon flow table",
     )
     parser.add_argument(
-        "--controller", choices=ARMS, help="Evaluate one controller (default: all four)"
+        "--controller",
+        choices=ARMS,
+        help="Evaluate one controller (default: all four)",
     )
     parser.add_argument(
         "--hard-flood-checks",
@@ -155,7 +161,7 @@ def main():
         Path(__file__),
         Path(__file__).with_name("coupled_cases.py"),
         Path(__file__).with_name("coupled_forecast.py"),
-        Path(__file__).with_name("coupled_planning.py"),
+        Path(__file__).parents[1] / "controllers/mpc/forecast_and_stackelberg.py",
         Path(__file__).with_name("coupled_runs.py"),
         Path(__file__).with_name("coupled_transition.py"),
         Path(__file__).with_name("final_coupled_env.py"),
