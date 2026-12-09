@@ -4,7 +4,6 @@ import numpy as np
 import pytest
 
 import reservoir_control.systems.ottawa.hard_follower as module
-from reservoir_control.study_config import load_follower_config
 from reservoir_control.systems.ottawa.hard_follower import (
     FollowerWeights,
     HardFollowerProblem,
@@ -13,6 +12,7 @@ from reservoir_control.systems.ottawa.hard_follower import (
     solve_hard_follower,
 )
 from reservoir_control.systems.ottawa.routing import TransitState
+from reservoir_control.utils import load_follower_config
 
 
 def problem(**kwargs):

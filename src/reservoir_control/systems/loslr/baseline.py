@@ -11,11 +11,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from reservoir_control.study_config import ONTARIO_CONFIG, load_settings
 from reservoir_control.systems.loslr.adapter import OntarioSession
 from reservoir_control.systems.loslr.data import baseline_parameters, input_audit, load_inputs
 from reservoir_control.systems.loslr.model import OntarioModel, Plan2014
 from reservoir_control.systems.loslr.native import UPSTREAM_COMMIT, NativeReference, sha256
+from reservoir_control.utils import ONTARIO_CONFIG, load_settings
 
 # Independent native imports execute in a child interpreter whose working
 # directory is the upstream checkout. Its legacy cwd/import behavior cannot

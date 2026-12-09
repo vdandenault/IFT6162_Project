@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 
 import reservoir_control.systems.ottawa.forecasts as forecasts
-from reservoir_control.study_config import load_settings
 from reservoir_control.systems.loslr.physics import FLOW_SCALE
 from reservoir_control.systems.ottawa.carillon import carillon_forcing, monthly_record
+from reservoir_control.utils import load_settings
 
 
 def prepared_case(

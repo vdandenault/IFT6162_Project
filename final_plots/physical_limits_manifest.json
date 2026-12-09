@@ -181,7 +181,7 @@
   ],
   "plotted_simulated_policies": [
     "rule_curve",
-    "external_mpc",
+    "forecast_mpc",
     "stackelberg_mpc"
   ],
   "inputs_sha256": {
@@ -192,14 +192,14 @@
     "reserved/trajectories.csv": "8ac830c67974f0b53a24adc5df15291bdc45d4ba5aead3c0f6906c95f1f11b48",
     "reserved/plan.json": "505e19f8129e9fe969f341e0afab355f5f2554177d11d9ea1e5d558eebb95e90",
     "historical_quarter_months": "ecd3ac28ed1d5e921003e3a43b0f89f59b1dc5fe5794b7e3897e60ecf2100baf",
-    "published/final_four_controller_flood_cases_v1/runs.csv": "4b6a99fb144baa16941183c872c1140aca33196af2f81a995ccbef7457bb638d",
-    "published/final_four_controller_verification_v1/runs.csv": "3ce501656ba6bbd80590d2afa413c7b51e20b19d8c4e9d29fc578083cfa9b511",
+    "published/final_four_controller_flood_cases_v1/runs.csv": "48f66abd8fd29f342f6466e8932bc4a9f097b3d4e33fe2700e8da9ef33d45f93",
+    "published/final_four_controller_verification_v1/runs.csv": "720b41ee0a3f4621b1d32133abe172850507a4dc2b7369c5b2ac39f22e4ec067",
     "published/board_weekly_outflows.csv": "7175858e18b7ce550e53823a74c8757fcc010b99e1f02e47d960a8de2d63f8fd"
   },
   "complete_runs": 160,
   "runs": 160,
   "mean_annual_costs": {
-    "external_mpc": 0.04126389458850723,
+    "forecast_mpc": 0.04126389458850723,
     "observed": 0.16758721218949074,
     "ppo": 0.5016092217755946,
     "rule_curve": 0.15503028239506392,
@@ -216,14 +216,14 @@
   },
   "flood_year_costs": {
     "2017": {
-      "external_mpc": 0.167145232593301,
+      "forecast_mpc": 0.167145232593301,
       "observed": 1.089290474789874,
       "ppo": 2.489160497098897,
       "rule_curve": 0.14793585332731,
       "stackelberg_mpc": 0.167145232593301
     },
     "2019": {
-      "external_mpc": 0.135848963280893,
+      "forecast_mpc": 0.135848963280893,
       "observed": 1.440967028828058,
       "ppo": 0.40065618925623,
       "rule_curve": 1.682744320960881,

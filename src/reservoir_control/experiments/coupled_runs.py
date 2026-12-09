@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import torch
 
+from reservoir_control.controllers.mpc.forecast_and_stackelberg import MPC_ARMS
 from reservoir_control.controllers.ppo.agent import PPOAgent, PPOConfig
-from reservoir_control.experiments.coupled_planning import MPC_ARMS
 from reservoir_control.experiments.final_coupled_env import OBSERVATION_DIM, HardCoupledEnv
 
 LOG = logging.getLogger(__name__)

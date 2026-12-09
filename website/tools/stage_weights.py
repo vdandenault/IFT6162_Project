@@ -3,6 +3,7 @@
 import argparse
 import json
 import logging
+import pickle
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from functools import lru_cache
 from hashlib import sha256
@@ -12,24 +13,46 @@ from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
-from simulate_peaks import cache_follower_solves
 
-from reservoir_control.experiments import coupled_planning
+from reservoir_control.controllers.mpc import forecast_and_stackelberg
+from reservoir_control.experiments import fixed_schedule_replay
 from reservoir_control.experiments.coupled_cases import annual_cases
 from reservoir_control.experiments.final_coupled_env import HardCoupledEnv
-from reservoir_control.study_config import COUPLED_CONFIG, load_follower_config, load_settings
 from reservoir_control.systems.loslr.coupled import f_limit_target, load_protocol, start_states
 from reservoir_control.systems.loslr.data import load_inputs
 from reservoir_control.systems.loslr.model import OntarioModel
 from reservoir_control.systems.loslr.native import NativeReference
+from reservoir_control.systems.ottawa.hard_follower import solve_hard_follower
+from reservoir_control.utils import (
+    COUPLED_CONFIG,
+    load_follower_config,
+    load_settings,
+)
 
-ARMS = ("external_mpc", "stackelberg_mpc")
+ARMS = forecast_and_stackelberg.MPC_ARMS
 YEARS = (2017, 2019)
 KEYS = ("flood_weight", "pointe_claire_flood_weight", "low_water_weight", "release_change_weight")
 MULTIPLIERS = (0, 0.25, 1, 4, 16)
 FIELDS = ("ontario_applied_m3_s", "ontario_end_m", "pointe_claire_m", "downstream_target_m")
 FLOOD_PERIODS = range(13, 25)
 LOG = logging.getLogger(__name__)
+
+
+def cache_follower_solves():
+    """Reuse the pinned pure solver's result for byte-identical inputs within one worker."""
+
+    @lru_cache(maxsize=8192)
+    def solve_serialized(key):
+        """Run the original feasibility and optimality checks on a new problem."""
+        return solve_hard_follower(*pickle.loads(key))
+
+    def solve(problem, tolerance):
+        """Key all solver inputs, including tolerances, without rounding any values."""
+        return solve_serialized(pickle.dumps((problem, tolerance), protocol=5))
+
+    # These are the two simulator call sites. Both only read the returned decision.
+    forecast_and_stackelberg.solve_hard_follower = solve
+    fixed_schedule_replay.solve_hard_follower = solve
 
 
 @lru_cache(maxsize=1)
@@ -94,7 +117,7 @@ def run_group(case, protocol, grid, arm, high, change):
     traces = {}
     choices = {}
     direct = 0
-    original = coupled_planning.operating_cost
+    original = forecast_and_stackelberg.operating_cost
     for pc, low in product(range(len(grid[1])), range(len(grid[2]))):
         if (pc, low) in choices:
             continue
@@ -120,7 +143,7 @@ def run_group(case, protocol, grid, arm, high, change):
             simulation_model(), [case], costs, native_costs=True, recovery_mode="peak_protected"
         )
         env.reset(options={"case": 0})
-        with patch.object(coupled_planning, "operating_cost", observe):
+        with patch.object(forecast_and_stackelberg, "operating_cost", observe):
             done = False
             while not done:
                 _, _, done, _, _ = env.apply(arm)

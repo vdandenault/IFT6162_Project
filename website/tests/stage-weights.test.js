@@ -24,6 +24,7 @@ test("both published spring banks keep all choices aligned with April through Ju
     const url = new URL(`../static/experiments/stage-weights-${year}.json`, import.meta.url);
     const bank = JSON.parse(await readFile(url, "utf8"));
     assert.deepEqual(bank.quarter_months, periods);
+    assert.deepEqual(Object.keys(bank.policies).sort(), ["forecast_mpc", "stackelberg_mpc"]);
     for (const ids of Object.values(bank.policies)) {
       assert.equal(ids.length, 625);
       assert.ok(ids.every(id => Number.isInteger(id) && bank.traces[id]));

@@ -6,8 +6,3 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 
 [params]
   equationCodeBranch = "main"
-
-[[module.mounts]]
-  source = "static"
-  target = "static"
-  files = ["! replay.json", "! experiments/peaks-*.json.gz"]

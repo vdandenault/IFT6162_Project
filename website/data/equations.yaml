@@ -28,8 +28,8 @@ plan_reference_outflow:
 
 lake_candidate_release:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L59-L72]
-    - [Offsets, src/reservoir_control/experiments/coupled_planning.py#L18-L21]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L59-L72]
+    - [Offsets, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L18-L21]
     - [Dam checks, src/reservoir_control/experiments/fixed_schedule_replay.py#L26-L45]
   title: From lake level to dam release
   id: lake-ontario-outflow
@@ -116,7 +116,7 @@ pointe_claire_stage:
 
 lake_cost:
   code:
-    - [View code, src/reservoir_control/systems/loslr/coupled.py#L83-L93]
+    - [View code, src/reservoir_control/systems/loslr/coupled.py#L70-L80]
     - [Parameters, configs/coupled.json#L14-L19]
     - [Scoring a release, src/reservoir_control/experiments/final_coupled_env.py#L188-L197]
   title: Stage cost
@@ -139,9 +139,9 @@ lake_cost:
 lake_terminal_cost:
   id: lake-ontario-terminal-cost
   code:
-    - [View code, src/reservoir_control/systems/loslr/coupled.py#L94-L98]
+    - [View code, src/reservoir_control/systems/loslr/coupled.py#L81-L85]
     - [Parameters, configs/coupled.json#L20-L21]
-    - [Year-end check, src/reservoir_control/experiments/coupled_planning.py#L195-L203]
+    - [Year-end check, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L195-L203]
   title: Terminal cost
   intro: "Each policy receives this final penalty at the end of a completed model year. The two MPCs include it in their planning objective when their horizon reaches the last quarter-month of the year."
   latex: |-
@@ -212,7 +212,7 @@ ottawa_bounds:
 
 lake_controls:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L127-L138]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L127-L138]
     - [First release, src/reservoir_control/experiments/fixed_schedule_replay.py#L157-L174]
   title: Control variables
   latex: '\vec{Q}^{\mathrm{LO}}=(Q_0^{\mathrm{LO}},\ldots,Q_{N-1}^{\mathrm{LO}})'
@@ -238,7 +238,7 @@ lake_constraints:
 
 lake_horizon:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L63-L72]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L63-L72]
     - [Four-step limit, src/reservoir_control/experiments/coupled_forecast.py#L10]
   title: Prediction horizon
   latex: 'N=\min(4,T-t+1)'
@@ -252,7 +252,7 @@ lake_horizon:
 flood_exposure:
   code:
     - [View code, website/tools/export_physical.py#L82-L91]
-    - [Stage cost, src/reservoir_control/systems/loslr/coupled.py#L86-L93]
+    - [Stage cost, src/reservoir_control/systems/loslr/coupled.py#L73-L80]
   title: How we measure spring exposure
   id: forecast-stage-limits
   latex: |-
@@ -267,8 +267,8 @@ flood_exposure:
 
 lake_baseline:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L209-L214]
-    - [Feasibility checks, src/reservoir_control/experiments/coupled_planning.py#L229-L255]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L209-L214]
+    - [Feasibility checks, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L229-L255]
   title: How the Plan 2014 baseline chooses a release
   id: plan-2014-baseline-selection
   example: "After each release, the simulator charges the baseline the same [stage cost](#lake-ontario-cost-function) it charges the two MPCs. A completed year also includes the [terminal cost](#lake-ontario-terminal-cost). The [annual operating cost](#policy-scorecard) adds them up."
@@ -328,7 +328,7 @@ ottawa_optimization:
 
 ottawa_forecast:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L65-L70]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L65-L70]
     - [Carillon discharge, https://www.ottawariver.ca/information/historical-data-summaries-water-levels-and-flows/ottawa-river-at-carillon/]
     - [Monthly forecast, src/reservoir_control/systems/ottawa/carillon.py#L46-L57]
     - [Travel time, src/reservoir_control/systems/ottawa/routing.py#L18-L31]
@@ -341,10 +341,10 @@ ottawa_forecast:
 
 forecast_mpc:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L211-L218]
-    - [Feasible choice, src/reservoir_control/experiments/coupled_planning.py#L229-L255]
-    - [Cost calculation, src/reservoir_control/experiments/coupled_planning.py#L184-L207]
-    - [Schedule selection, src/reservoir_control/experiments/coupled_planning.py#L225-L255]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L211-L218]
+    - [Feasible choice, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L229-L255]
+    - [Cost calculation, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L184-L207]
+    - [Schedule selection, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L225-L255]
   title: Lake Ontario objective with a fixed Ottawa forecast
   id: ordinary-mpc-forecast-based-mpc-optimization
   latex: |-
@@ -368,7 +368,7 @@ forecast_mpc:
 
 ottawa_response:
   code:
-    - [Ottawa response, src/reservoir_control/experiments/coupled_planning.py#L229-L246]
+    - [Ottawa response, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L229-L246]
     - [Travel time, src/reservoir_control/systems/ottawa/routing.py#L18-L31]
   title: From Ottawa releases to arrivals
   latex: '\vec{a}_t^\star(\vec{Q}^{\mathrm{LO}})=0.45\,\operatorname{route}_t(\vec{Q}^{\mathrm{OR},\star}(\vec{Q}^{\mathrm{LO}}))'
@@ -398,9 +398,9 @@ ppo_objective:
 
 stackelberg_mpc:
   code:
-    - [View code, src/reservoir_control/experiments/coupled_planning.py#L245-L256]
-    - [Minimum score, src/reservoir_control/experiments/coupled_planning.py#L277-L280]
-    - [Cost calculation, src/reservoir_control/experiments/coupled_planning.py#L184-L207]
+    - [View code, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L245-L256]
+    - [Minimum score, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L277-L280]
+    - [Cost calculation, src/reservoir_control/controllers/mpc/forecast_and_stackelberg.py#L184-L207]
   title: Lake Ontario objective with Ottawa’s best response
   id: anticipating-mpc-stackelberg-mpc-optimization
   latex: |-

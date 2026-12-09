@@ -58,7 +58,7 @@ spotlights:
       - id: ordinary-mpc
         title: "Forecast-based MPC"
         subtitle: "Plan with one Ottawa forecast"
-        content: "Lake Ontario ranks schedules using one forecast of Ottawa flow at Lake St. Louis. Starting with the lowest score, it checks each schedule with [Ottawa’s predicted response](#ottawa-river-optimization) and picks the first feasible one. The code calls this external-ranked MPC."
+        content: "Lake Ontario ranks schedules using one forecast of Ottawa flow at Lake St. Louis. Starting with the lowest score, it checks each schedule with [Ottawa’s predicted response](#ottawa-river-optimization) and picks the first feasible one."
         style: "method"
         strategy: "ordinary"
         replays:
